@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Visualization Tools and Technology</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background:#000000;
+  color:#ffffff;
+  line-height:1.6;
+  transition:background 0.3s, color 0.3s;
+}
+body.light-mode {
+  background:#ffffff;
+  color:#000000;
+}
+#intro-section {
+  padding:3rem 120pt 2rem;
+  max-width:none;
+  margin:0 auto;
+  position:relative;
+  background:#000000;
+  transition:background 0.3s;
+}
+body.light-mode #intro-section {
+  background:#ffffff;
+}
+.intro-content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:start;
+  align-content:start;
+}
+.intro-content > div {
+  align-self:start;
+}
+.intro-title {
+  font-size:2rem;
+  font-weight:700;
+  margin-bottom:calc(1rem - 5px);
+  margin-top:9pt;
+  color:#ffffff;
+  transition:color 0.3s;
+}
+body.light-mode .intro-title {
+  color:#000000;
+}
+.intro-text {
+  font-size:1.0rem;
+  line-height:1.8;
+  color:#b8b8b8;
+  transition:color 0.3s;
+}
+.intro-text p {
+  margin-bottom:1rem;
+}
+body.light-mode .intro-text {
+  color:#666666;
+}
+.feature-list {
+  margin-top:1.5rem;
+  font-size:1.0rem;
+  line-height:1.8;
+}
+.feature-list ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.feature-list li {
+  padding:0.25rem 0;
+  padding-left:1.5rem;
+  position:relative;
+  color:#b8b8b8;
+  transition:color 0.3s;
+}
+body.light-mode .feature-list li {
+  color:#666666;
+}
+.feature-list li:before {
+  content:'•';
+  position:absolute;
+  left:0;
+  color:#b8b8b8;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+body.light-mode .feature-list li:before {
+  color:#666666;
+}
+.palette-info {
+  margin-top:1.5rem;
+  padding:1rem 2rem;
+  background:rgba(0,113,227,0.05);
+  border-radius:8px;
+  border:1px solid rgba(0,113,227,0.2);
+  transition:background 0.3s, border-color 0.3s;
+}
+body.light-mode .palette-info {
+  background:rgba(0,113,227,0.05);
+  border-color:rgba(0,113,227,0.2);
+}
+.palette-info-title {
+  font-weight:600;
+  font-size:0.8rem;
+  margin-bottom:0.75rem;
+  color:#b8b8b8;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  transition:color 0.3s;
+}
+body.light-mode .palette-info-title {
+  color:#666666;
+}
+.palette-item {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:0.65rem;
+}
+.palette-color {
+  width:12px;
+  height:12px;
+  border-radius:2px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+body.light-mode .palette-color {
+  border:1px solid rgba(0,0,0,0.1);
+}
+.palette-label {
+  color:#b8b8b8;
+  font-size:0.7rem;
+  transition:color 0.3s;
+}
+body.light-mode .palette-label {
+  color:#666666;
+}
+.definition-box {
+  background:#1a1a1a;
+  padding:0.75rem 1rem;
+  margin-top:1.5rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.2);
+  transition:background 0.3s;
+}
+body.light-mode .definition-box {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+}
+.definition-header {
+  display:flex;
+  align-items:center;
+  padding:0;
+  background:transparent;
+  border:none;
+  width:100%;
+  margin-bottom:0.5rem;
+}
+.definition-title-text {
+  font-weight:600;
+  font-size:1rem;
+  color:#ffffff;
+  flex:1;
+  transition:color 0.3s;
+}
+body.light-mode .definition-title-text {
+  color:#000000;
+}
+.definition-content {
+  display:block;
+  padding:0;
+}
+.definition-content p {
+  margin-bottom:0.75rem;
+  color:#b8b8b8;
+  line-height:1.8;
+  font-size:1rem;
+  transition:color 0.3s;
+}
+body.light-mode .definition-content p {
+  color:#666666;
+}
+.highlight {
+  padding:0;
+  border-radius:0;
+  font-weight:inherit;
+  background:transparent;
+}
+.highlight.blue {
+  color:#ffffff;
+  font-weight:bold;
+}
+body.light-mode .highlight.blue {
+  color:#000000;
+  font-weight:bold;
+}
+.highlight.teal {
+  background:rgba(255,149,0,0.2);
+  color:#ff9500;
+}
+body.light-mode .highlight.teal {
+  background:rgba(255,149,0,0.1);
+  color:#ff9500;
+}
+#toolbar {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1rem 120pt;
+  background:#000000;
+  position:relative;
+  flex-wrap:wrap;
+  transition:background 0.3s, border-color 0.3s;
+}
+#toolbar::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:120pt;
+  right:120pt;
+  height:1px;
+  background:#9ca3af;
+}
+body.light-mode #toolbar {
+  background:#ffffff;
+}
+body.light-mode #toolbar::after {
+  background:#9ca3af;
+}
+#toolbar button {
+  padding:0.5rem 1rem;
+  background:#000000;
+  border:1px solid #333333;
+  border-radius:8px;
+  color:#ffffff;
+  cursor:pointer;
+  font-size:0.875rem;
+  font-family:inherit;
+  transition:all 0.2s;
+}
+body.light-mode #toolbar button {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+  color:#000000;
+}
+#toolbar button:hover {
+  background:#1a1a1a;
+  border-color:#0071e3;
+}
+body.light-mode #toolbar button:hover {
+  background:#f5f5f5;
+  border-color:#0071e3;
+}
+#toolbar span {
+  color:#b8b8b8;
+  font-size:0.875rem;
+  transition:color 0.3s;
+}
+body.light-mode #toolbar span {
+  color:#666666;
+}
+#viz-section {
+  padding:2rem 120pt;
+  background:#000000;
+  transition:background 0.3s;
+}
+body.light-mode #viz-section {
+  background:#ffffff;
+}
+body.light-mode #viz-section h2 {
+  color:#000000;
+}
+body.light-mode #viz-section p {
+  color:#666666;
+}
+#bi-section {
+  padding:2rem 120pt;
+  background:#000000;
+  transition:background 0.3s;
+}
+body.light-mode #bi-section {
+  background:#ffffff;
+}
+body.light-mode #bi-section h2 {
+  color:#000000;
+}
+body.light-mode #bi-section p {
+  color:#666666;
+}
+body.light-mode #tagCloud {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+body.light-mode #bubbleChart {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+body.light-mode #biTagCloud {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+body.light-mode #biBubbleChart {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+.viz-title {
+  font-size:1.5rem;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:0.5rem;
+  transition:color 0.3s;
+}
+body.light-mode .viz-title {
+  color:#000000;
+}
+.viz-subtitle {
+  font-size:0.9rem;
+  color:#b8b8b8;
+  transition:color 0.3s;
+}
+body.light-mode .viz-subtitle {
+  color:#666666;
+}
+#toolDescription {
+  margin-top:1rem;
+  padding:0;
+  background:#1a1a1a;
+  border-radius:8px;
+  border:1px solid #333333;
+  transition:all 0.3s;
+  display:flex;
+  flex-direction:row;
+  overflow:hidden;
+}
+body.light-mode #toolDescription {
+  background:#f5f5f5;
+  border:1px solid #e5e5e5;
+}
+#biToolDescription {
+  margin-top:1rem;
+  padding:0;
+  background:#1a1a1a;
+  border-radius:8px;
+  border:1px solid #333333;
+  transition:all 0.3s;
+  display:flex;
+  flex-direction:row;
+  overflow:hidden;
+}
+body.light-mode #biToolDescription {
+  background:#f5f5f5;
+  border:1px solid #e5e5e5;
+}
+.tool-tabs {
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+  padding:0.75rem;
+  border-right:1px solid #333333;
+  background:#1a1a1a;
+  overflow-y:auto;
+  min-width:180px;
+  max-width:200px;
+}
+body.light-mode .tool-tabs {
+  border-right:1px solid #e5e5e5;
+  background:#f5f5f5;
+}
+.tool-tab {
+  padding:0.75rem 1rem;
+  background:#1a1a1a;
+  border:none;
+  border-radius:8px;
+  color:#ffffff;
+  font-size:1rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  white-space:nowrap;
+  font-family:inherit;
+  text-align:left;
+  width:100%;
+  font-weight:500;
+}
+body.light-mode .tool-tab {
+  background:#f5f5f5;
+  color:#000000;
+}
+.tool-tab:hover {
+  background:#2a2a2a;
+}
+body.light-mode .tool-tab:hover {
+  background:#e5e5e5;
+}
+.tool-tab.active {
+  background:#0071e3;
+  color:#ffffff;
+  font-weight:600;
+}
+body.light-mode .tool-tab.active {
+  background:#0071e3;
+  color:#ffffff;
+}
+.tool-tab-content {
+  padding:1.5rem;
+  display:none;
+  flex:1;
+  overflow-y:auto;
+  background:#1a1a1a;
+  transition:background 0.3s;
+}
+.tool-tab-content.active {
+  display:block;
+}
+body.light-mode .tool-tab-content {
+  background:#f5f5f5;
+}
+body.light-mode .tool-description-title {
+  color:#000000;
+}
+body.light-mode .tool-description-text {
+  color:#666666;
+}
+.tool-tab-content ul {
+  list-style:none;
+  padding:0;
+  margin:0.5rem 0;
+}
+.tool-tab-content ul li {
+  padding:0.25rem 0;
+  padding-left:1.25rem;
+  position:relative;
+  color:#b8b8b8;
+}
+.tool-tab-content ul li:before {
+  content:'•';
+  position:absolute;
+  left:0;
+  color:#b8b8b8;
+}
+body.light-mode .tool-tab-content ul li {
+  color:#666666;
+}
+body.light-mode .tool-tab-content ul li:before {
+  color:#666666;
+}
+#toolDescriptionTitle {
+  font-size:1.1rem;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:1rem;
+  transition:color 0.3s;
+}
+body.light-mode #toolDescriptionTitle {
+  color:#000000;
+}
+#toolDescriptionContent {
+  color:#b8b8b8;
+  font-size:0.95rem;
+  line-height:1.6;
+  transition:color 0.3s;
+  flex:1;
+  overflow-y:auto;
+}
+body.light-mode #toolDescriptionContent {
+  color:#666666;
+}
+#biToolDescriptionContent {
+  color:#b8b8b8;
+  font-size:0.95rem;
+  line-height:1.6;
+  transition:color 0.3s;
+  flex:1;
+  overflow-y:auto;
+}
+body.light-mode #biToolDescriptionContent {
+  color:#666666;
+}
+#tagCloud {
+  flex:1;
+  background:#1a1a1a;
+  border-radius:8px;
+  border:1px solid #333333;
+  padding:2rem;
+  overflow:auto;
+  transition:background 0.3s, border-color 0.3s;
+  display:flex;
+  flex-wrap:wrap;
+  align-content:flex-start;
+  gap:1rem;
+}
+.tag-cloud-container {
+  flex:0.25;
+  background:#1a1a1a;
+  border-radius:8px;
+  border:1px solid #333333;
+  padding:10px 1rem 1rem 1rem;
+  overflow:auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-content:flex-start;
+  gap:3px;
+  transition:all 0.3s;
+}
+body.light-mode .tag-cloud-container {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+body.light-mode #tagCloud {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+.bubble-chart-container {
+  flex:1;
+  background:#1a1a1a;
+  border-radius:8px;
+  border:1px solid #333333;
+  transition:all 0.3s;
+}
+body.light-mode .bubble-chart-container {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+.tag-item {
+  padding:0.3rem 1.2rem;
+  background:#0071e3;
+  color:#ffffff;
+  border-radius:20px;
+  font-size:0.875rem;
+  font-weight:500;
+  display:inline-block;
+  transition:opacity 0.2s, box-shadow 0.2s;
+  cursor:pointer;
+  min-width:fit-content;
+  white-space:nowrap;
+  border:2px solid transparent;
+  box-sizing:border-box;
+}
+.tag-item:hover {
+  opacity:0.9;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.tag-item.oss { background:#00c7be; }
+.tag-item.commercial { background:#0071e3; }
+#bubbleChart {
+  flex:1;
+  background:#1a1a1a;
+  border-radius:8px;
+  border:1px solid #333333;
+  transition:background 0.3s, border-color 0.3s;
+}
+body.light-mode #bubbleChart {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+}
+#avgBanner {
+  padding:1rem;
+  background:#1a1a1a;
+  border-radius:8px;
+  margin-bottom:1rem;
+  color:#ffffff;
+  font-size:0.9rem;
+  border-left:4px solid #0071e3;
+  transition:background 0.3s, color 0.3s;
+}
+body.light-mode #avgBanner {
+  background:#f5f5f5;
+  color:#000000;
+}
+table.dataTable {
+  width:100% !important;
+  border-collapse:collapse;
+}
+table.dataTable thead th {
+  background:#000000;
+  border-bottom:2px solid #333333;
+  padding:0.75rem;
+  color:#ffffff;
+  font-weight:600;
+  font-size:0.875rem;
+  text-align:left;
+  transition:background 0.3s, border-color 0.3s, color 0.3s;
+}
+body.light-mode table.dataTable thead th {
+  background:#f5f5f5;
+  border-bottom:2px solid #e5e5e5;
+  color:#000000;
+}
+table.dataTable tbody td {
+  border-bottom:1px solid #333333;
+  padding:0.75rem;
+  color:#ffffff;
+  transition:border-color 0.3s, color 0.3s;
+}
+body.light-mode table.dataTable tbody td {
+  border-bottom:1px solid #e5e5e5;
+  color:#000000;
+}
+table.dataTable th:nth-child(1), table.dataTable td:nth-child(1) { width:40px; text-align:center; }
+table.dataTable th:nth-child(4), table.dataTable td:nth-child(4) { width:90px; font-size:0.85rem; text-align:right; }
+table.dataTable th:nth-child(5), table.dataTable td:nth-child(5) { width:75px; font-size:0.85rem; text-align:right; }
+table.dataTable tbody tr:hover {
+  background:#1a1a1a;
+  transition:background 0.3s;
+}
+body.light-mode table.dataTable tbody tr:hover {
+  background:#f5f5f5;
+}
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  margin-bottom:1rem;
+  display:inline-flex;
+  align-items:center;
+}
+.dataTables_wrapper .dataTables_length {
+  float:none;
+  margin-right:2rem;
+}
+.dataTables_wrapper .dataTables_filter {
+  float:none;
+  text-align:left;
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+}
+.dataTables_wrapper .dataTables_filter input {
+  width:150px;
+  padding:0.375rem 0.5rem;
+  border:1px solid #333333;
+  border-radius:8px;
+  font-size:0.875rem;
+  background:#1a1a1a;
+  color:#ffffff;
+  transition:all 0.3s;
+}
+body.light-mode .dataTables_wrapper .dataTables_filter input {
+  border:1px solid #e5e5e5;
+  background:#ffffff;
+  color:#000000;
+}
+.filter-selected-btn {
+  padding:0.5rem 1rem;
+  background:#1a1a1a;
+  border:1px solid #333333;
+  border-radius:8px;
+  color:#ffffff;
+  cursor:pointer;
+  font-size:0.875rem;
+  transition:all 0.2s;
+  font-family:inherit;
+}
+body.light-mode .filter-selected-btn {
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+  color:#000000;
+}
+.filter-selected-btn:hover {
+  background:#2a2a2a;
+  border-color:#0071e3;
+}
+body.light-mode .filter-selected-btn:hover {
+  background:#f5f5f5;
+  border-color:#0071e3;
+}
+.filter-selected-btn.active {
+  background:#0071e3;
+  border-color:#0071e3;
+  color:#ffffff;
+  font-weight:600;
+}
+@media (max-width: 1200px) {
+  #intro-section { padding:3rem 60pt; }
+  #toolbar { padding:1rem 60pt; }
+  #container { padding:0 60pt; }
+  .intro-content { grid-template-columns:1fr; gap:2rem; }
+  #container { flex-direction:column; height:calc(100vh - 400px); }
+  #table { width:100%; height:45%; }
+  #map { width:100%; height:55%; }
+}
+</style>
+</head>
+<body class="dark-mode">
+<div id="intro-section">
+  <div class="intro-content">
+    <div>
+      <div class="intro-title">Data Visualization Tools and Technology</div>
+      <div style="font-size:0.9rem; color:#b8b8b8; font-style:italic; margin-top:calc(0.25rem - 3px); margin-bottom:1.5rem; transition:color 0.3s;">
+        Data visualization market landscape 2024-2025
+      </div>
+      
+      <div class="feature-list">
+        <strong style="display:block; margin-bottom:calc(0.75rem - 5px);">Featuring:</strong>
+        <ul>
+          <li>Multi-dimensional data exploration using size, location and color</li>
+          <li>Tool comparison with pros and cons analysis</li>
+          <li>Interactive tool selection and filtering</li>
+        </ul>
+      </div>
+      
+      <div class="palette-info" style="margin-top:0.75rem;">
+        <div class="palette-info-title">Color Palette</div>
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.5rem; margin-top:0.75rem;">
+          <div class="palette-item">
+            <div class="palette-color" style="background:#000000;"></div>
+            <span class="palette-label">Background</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#1a1a1a;"></div>
+            <span class="palette-label">Card</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#0071e3;"></div>
+            <span class="palette-label">Primary/Accent</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#ff9500;"></div>
+            <span class="palette-label">Highlights</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#ffffff;"></div>
+            <span class="palette-label">Text Primary</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#b8b8b8;"></div>
+            <span class="palette-label">Text Secondary</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#333333;"></div>
+            <span class="palette-label">Border</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem; text-align:left;">
+          <span style="font-size:0.65rem; color:#b8b8b8; opacity:0.7; transition:color 0.3s;">Design inspired by </span><a href="https://www.apple.com" target="_blank" style="font-size:0.65rem; color:#b8b8b8; text-decoration:underline; opacity:0.7;">apple.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p>
+        Data visualization enables organizations to make data-driven decisions by transforming complex information into actionable insights. In business contexts, visualizations help executives <span class="highlight blue">identify market trends</span> and <span class="highlight blue">optimize strategic planning</span>, while operations teams use them to <span class="highlight blue">monitor performance metrics</span> and <span class="highlight blue">detect operational inefficiencies</span>.
+      </p>
+      <p>
+        The visualization techniques employed include <span class="highlight teal">bubble charts</span> to show multi-dimensional relationships using position, size, and color encoding. <span class="highlight teal">Scatter plots</span> expose correlations between variables. The visualizations simplify data access along with analysis.
+      </p>
+      
+      <div class="definition-box" id="definitionBox">
+        <div class="definition-header">
+          <span class="definition-title-text">Data Visualization Tools and Technology</span>
+        </div>
+        <div class="definition-content">
+          <p>
+            AI is transforming data visualization from static chart creation into an interactive, decision-support experience. It enables faster insight discovery and accelerates development, while humans guide interpretation, storytelling, and responsible use.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toolbar">
+<button onclick="setLight()">Light</button>
+<button onclick="setDark()">Dark</button>
+<button onclick="resetView()">Reset</button>
+
+<span id="yearNote" style="margin-left:auto">
+Data Visualization Tools and Technology · Data Analysis
+</span>
+</div>
+
+<div id="viz-section">
+<div style="margin-bottom:2rem;">
+  <h2 class="viz-title">Data Visualization Libraries</h2>
+  <p class="viz-subtitle">Open-source and commercial visualization libraries across programming ecosystems</p>
+</div>
+<div style="display:flex; gap:1rem; height:500px;">
+<div style="flex:1; display:flex; flex-direction:column; gap:1rem;">
+  <div id="tagCloud" class="tag-cloud-container" style="flex:0.25;"></div>
+  <div id="toolDescription" style="flex:1.75; border-radius:8px; border:none; display:none; overflow:hidden;">
+    <div id="toolTabs" class="tool-tabs"></div>
+    <div id="toolDescriptionContent" style="flex:1; overflow:auto;"></div>
+  </div>
+</div>
+<div id="bubbleChart" class="bubble-chart-container"></div>
+</div>
+</div>
+
+<div id="bi-section">
+<div style="margin-bottom:2rem;">
+  <h2 class="viz-title">Business Intelligence & Dashboarding Tools</h2>
+  <p class="viz-subtitle">Enterprise BI tools and open-source dashboarding platforms</p>
+</div>
+<div style="display:flex; gap:1rem; height:500px;">
+<div style="flex:1; display:flex; flex-direction:column; gap:1rem;">
+  <div id="biTagCloud" class="tag-cloud-container" style="flex:0.25;"></div>
+  <div id="biToolDescription" style="flex:1.75; border-radius:8px; border:none; display:none; overflow:hidden;">
+    <div id="biToolTabs" class="tool-tabs"></div>
+    <div id="biToolDescriptionContent"></div>
+  </div>
+</div>
+<div id="biBubbleChart" class="bubble-chart-container"></div>
+</div>
+</div>
+
+<script>
+// Library data with Apple colors and descriptions
+const libraryData = [
+  { 
+    name: 'Matplotlib', year: 2003, years: 23, users: 10000000, ecosystems: ['Python'], color: '#BF1E2E', // Red (PRODUCT RED)
+    description: '<strong>Pros:</strong><ul><li>Most mature and widely-used Python plotting library</li><li>Extensive documentation and community support</li><li>Fine-grained control for publication-quality figures</li></ul><strong>Cons:</strong><ul><li>Steep learning curve for beginners</li><li>Verbose code for complex visualizations</li><li>Slow performance with large datasets</li></ul>'
+  },
+  { 
+    name: 'ggplot2', year: 2007, years: 19, users: 5000000, ecosystems: ['R'], color: '#EAF6FF', // Sky Blue
+    description: '<strong>Pros:</strong><ul><li>Elegant grammar of graphics approach</li><li>Intuitive layered composition for complex visualizations</li><li>Publication-ready graphics with minimal code</li></ul><strong>Cons:</strong><ul><li>Limited to R ecosystem</li><li>Layered approach confusing for beginners</li><li>Slower performance with very large datasets</li></ul>'
+  },
+  { 
+    name: 'D3.js', year: 2011, years: 15, users: 2000000, ecosystems: ['JavaScript'], color: '#FADADD', // Pink
+    description: '<strong>Pros:</strong><ul><li>Unparalleled flexibility and control</li><li>Data-driven approach with powerful selection API</li><li>Highly performant with complex datasets</li></ul><strong>Cons:</strong><ul><li>Steep learning curve with complex API</li><li>Requires strong JavaScript skills</li><li>No built-in chart types</li></ul>'
+  },
+  { 
+    name: 'Chart.js', year: 2013, years: 13, users: 5000000, ecosystems: ['JavaScript'], color: '#FFE681', // Yellow
+    description: '<strong>Pros:</strong><ul><li>Simple, declarative API</li><li>Quick and straightforward chart creation</li><li>Excellent documentation and community support</li></ul><strong>Cons:</strong><ul><li>Limited to basic chart types</li><li>Less flexibility for custom visualizations</li><li>Performance degrades with very large datasets</li></ul>'
+  },
+  { 
+    name: 'Plotly.js', year: 2015, years: 13, users: 8000000, ecosystems: ['JavaScript', 'Python', 'R'], color: '#5E5CE6', // Purple
+    description: '<strong>Pros:</strong><ul><li>Ease of use with powerful interactive features</li><li>Wide range of chart types including 3D</li><li>Works across Python, R, and JavaScript</li></ul><strong>Cons:</strong><ul><li>Heavy for simple use cases</li><li>Larger bundle sizes</li><li>Free version has limitations</li></ul>'
+  },
+  { 
+    name: 'Seaborn', year: 2014, years: 12, users: 3000000, ecosystems: ['Python'], color: '#A9B689', // Sage
+    description: '<strong>Pros:</strong><ul><li>Beautiful statistical visualizations with minimal code</li><li>Better default aesthetics than Matplotlib</li><li>Excellent for exploratory data analysis</li></ul><strong>Cons:</strong><ul><li>Less flexible than Matplotlib</li><li>Limited to statistical visualizations</li><li>Some operations slower than Matplotlib</li></ul>'
+  },
+  { 
+    name: 'Highcharts', year: 2008, years: 18, users: 1000000, ecosystems: ['JavaScript'], color: '#DFCEEA', // Lavender
+    description: '<strong>Pros:</strong><ul><li>Mature, commercial-grade library</li><li>Exceptional documentation and support</li><li>Polished, professional visualizations</li></ul><strong>Cons:</strong><ul><li>Commercial licensing required (expensive)</li><li>Less flexibility than D3.js</li><li>Verbose API for simple charts</li></ul>'
+  },
+  { 
+    name: 'ECharts', year: 2014, years: 12, users: 500000, ecosystems: ['JavaScript'], color: '#96AED1', // Mist Blue
+    description: '<strong>Pros:</strong><ul><li>Comprehensive set of chart types</li><li>Beautiful default styling and smooth animations</li><li>Excellent performance with large datasets</li></ul><strong>Cons:</strong><ul><li>Primarily Chinese documentation</li><li>Less familiar to Western developers</li><li>Advanced features require deeper API understanding</li></ul>'
+  },
+  { 
+    name: 'Altair', year: 2017, years: 9, users: 200000, ecosystems: ['Python'], color: '#32374A', // Deep Blue
+    description: '<strong>Pros:</strong><ul><li>Grammar of graphics for Python</li><li>Declarative API similar to ggplot2</li><li>Excellent for exploratory data analysis</li></ul><strong>Cons:</strong><ul><li>Steeper learning curve</li><li>Less flexible than Matplotlib</li><li>Slower performance with very large datasets</li></ul>'
+  },
+  { 
+    name: 'Vega-Lite', year: 2014, years: 10, users: 200000, ecosystems: ['JavaScript'], color: '#394C38', // Green
+    description: '<strong>Pros:</strong><ul><li>High-level grammar of graphics</li><li>JSON specifications for interactive visualizations</li><li>Excellent for rapid prototyping</li></ul><strong>Cons:</strong><ul><li>Verbose JSON specifications</li><li>Less intuitive than programmatic APIs</li><li>Learning curve for grammar concepts</li></ul>'
+  },
+  { 
+    name: 'Recharts', year: 2016, years: 10, users: 300000, ecosystems: ['React', 'JavaScript'], color: '#F77E2D', // Cosmic Orange
+    description: '<strong>Pros:</strong><ul><li>Designed specifically for React</li><li>Seamless integration with React components</li><li>Declarative API fits React\'s component model</li></ul><strong>Cons:</strong><ul><li>Limited to React ecosystem</li><li>Fewer chart types</li><li>Less mature than Chart.js or D3.js</li></ul>'
+  }
+];
+
+// Track selected tools
+let selectedTools = new Set();
+
+// Helper function to determine text color based on background
+function getTextColorForBackground(bgColor) {
+  // Convert hex to RGB
+  const hex = bgColor.replace('#', '');
+  const r = parseInt(hex.substr(0, 2), 16);
+  const g = parseInt(hex.substr(2, 2), 16);
+  const b = parseInt(hex.substr(4, 2), 16);
+  
+  // Calculate luminance
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  
+  // Return black for light backgrounds, white for dark backgrounds
+  return luminance > 0.5 ? '#000000' : '#ffffff';
+}
+
+function renderTagCloud() {
+  const container = document.getElementById('tagCloud');
+  container.innerHTML = libraryData.map(lib => {
+    const isSelected = selectedTools.has(lib.name);
+    const selectedStyle = isSelected ? 'border-color:#0071e3; opacity:1;' : 'border-color:transparent;';
+    const textColor = getTextColorForBackground(lib.color);
+    return `<span class="tag-item" data-tool="${lib.name}" title="${lib.name} (${lib.year})" style="background:${lib.color}; color:${textColor}; ${selectedStyle}">${lib.name}</span>`;
+  }).join('');
+  
+  // Add click handlers
+  container.querySelectorAll('.tag-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const toolName = this.dataset.tool;
+      if (selectedTools.has(toolName)) {
+        selectedTools.delete(toolName);
+      } else {
+        selectedTools.add(toolName);
+      }
+      renderTagCloud();
+      renderBubbleChart();
+      updateToolDescription();
+    });
+  });
+}
+
+function renderBubbleChart() {
+  const isDark = !document.body.classList.contains('light-mode');
+  
+  // Filter libraries based on selection
+  const librariesToShow = selectedTools.size > 0 
+    ? libraryData.filter(lib => selectedTools.has(lib.name))
+    : libraryData;
+  
+  const traces = [];
+  const seenLibs = new Set();
+  
+  // Create a trace for each library
+  librariesToShow.forEach(lib => {
+    if (seenLibs.has(lib.name)) return;
+    seenLibs.add(lib.name);
+    
+    const hoverText = `${lib.name}<br>Released: ${lib.year}<br>Users: ${(lib.users / 1000000).toFixed(1)}M<br>Years: ${lib.years}<br>Ecosystems: ${lib.ecosystems.join(', ')}`;
+    
+    // All libraries use their assigned color consistently
+    traces.push({
+      x: [lib.year],
+      y: [lib.users],
+      mode: 'markers',
+      type: 'scatter',
+      name: lib.name,
+      text: [lib.name],
+      hovertext: [hoverText],
+      hovertemplate: '<b>%{text}</b><br>%{hovertext}<extra></extra>',
+      marker: {
+        size: [lib.years * 3],
+        color: lib.color,
+        line: {
+          width: 2,
+          color: isDark ? '#ffffff' : '#000000'
+        },
+        opacity: 0.8
+      }
+    });
+  });
+  
+  const layout = {
+    title: {
+      text: 'Visualization Libraries: Year Released vs Estimated Users',
+      font: { color: isDark ? '#ffffff' : '#000000', size: 18 }
+    },
+    xaxis: {
+      title: 'Year Released',
+      titlefont: { color: isDark ? '#ffffff' : '#000000' },
+      tickfont: { color: isDark ? '#b8b8b8' : '#666666' },
+      gridcolor: isDark ? '#333333' : '#e5e5e5',
+      range: [2000, 2020]
+    },
+    yaxis: {
+      title: 'Estimated Users (log scale)',
+      titlefont: { color: isDark ? '#ffffff' : '#000000' },
+      tickfont: { color: isDark ? '#b8b8b8' : '#666666' },
+      gridcolor: isDark ? '#333333' : '#e5e5e5',
+      type: 'log'
+    },
+    plot_bgcolor: isDark ? '#1a1a1a' : '#ffffff',
+    paper_bgcolor: isDark ? '#1a1a1a' : '#ffffff',
+    font: { color: isDark ? '#ffffff' : '#000000' },
+    hovermode: 'closest',
+    legend: {
+      font: { color: isDark ? '#ffffff' : '#000000' },
+      x: 1.02,
+      y: 1
+    }
+  };
+  
+  Plotly.newPlot('bubbleChart', traces, layout, { responsive: true });
+}
+
+function updateToolDescription() {
+  const descContainer = document.getElementById('toolDescription');
+  const tabsContainer = document.getElementById('toolTabs');
+  const contentContainer = document.getElementById('toolDescriptionContent');
+  
+  if (selectedTools.size === 0) {
+    descContainer.style.display = 'none';
+    return;
+  }
+  
+  // Get all selected tools
+  const selectedToolNames = Array.from(selectedTools);
+  const selectedToolsData = selectedToolNames.map(name => 
+    libraryData.find(lib => lib.name === name)
+  ).filter(tool => tool && tool.description);
+  
+  if (selectedToolsData.length === 0) {
+    descContainer.style.display = 'none';
+    return;
+  }
+  
+  // Clear previous content
+  tabsContainer.innerHTML = '';
+  contentContainer.innerHTML = '';
+  
+  // Create tabs and content for each selected tool
+  selectedToolsData.forEach((tool, index) => {
+    // Create tab button
+    const tab = document.createElement('button');
+    tab.className = 'tool-tab' + (index === 0 ? ' active' : '');
+    tab.textContent = tool.name;
+    tab.dataset.toolIndex = index;
+    tab.addEventListener('click', function() {
+      // Remove active class from all tabs and content
+      tabsContainer.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+      contentContainer.querySelectorAll('.tool-tab-content').forEach(c => c.classList.remove('active'));
+      
+      // Add active class to clicked tab and corresponding content
+      this.classList.add('active');
+      const contentIndex = this.dataset.toolIndex;
+      contentContainer.querySelector(`.tool-tab-content[data-index="${contentIndex}"]`).classList.add('active');
+    });
+    tabsContainer.appendChild(tab);
+    
+    // Create content div
+    const content = document.createElement('div');
+    content.className = 'tool-tab-content' + (index === 0 ? ' active' : '');
+    content.dataset.index = index;
+    content.innerHTML = `
+      <div style="color:#b8b8b8; font-size:0.95rem; line-height:1.6; transition:color 0.3s;" class="tool-description-text">${tool.description}</div>
+    `;
+    contentContainer.appendChild(content);
+  });
+  
+  descContainer.style.display = 'flex';
+}
+
+function setDark() {
+  document.body.classList.remove('light-mode');
+  document.body.classList.add('dark-mode');
+  renderBubbleChart();
+  renderBIBubbleChart();
+  updateToolDescription();
+  updateBIToolDescription();
+}
+
+function setLight() {
+  document.body.classList.remove('dark-mode');
+  document.body.classList.add('light-mode');
+  renderBubbleChart();
+  renderBIBubbleChart();
+  updateToolDescription();
+  updateBIToolDescription();
+}
+
+function updateBIToolDescription() {
+  const descContainer = document.getElementById('biToolDescription');
+  const tabsContainer = document.getElementById('biToolTabs');
+  const contentContainer = document.getElementById('biToolDescriptionContent');
+  
+  if (selectedBITools.size === 0) {
+    descContainer.style.display = 'none';
+    return;
+  }
+  
+  // Get all selected tools
+  const selectedToolNames = Array.from(selectedBITools);
+  const selectedToolsData = selectedToolNames.map(name => 
+    biToolsData.find(tool => tool.name === name)
+  ).filter(tool => tool && tool.description);
+  
+  if (selectedToolsData.length === 0) {
+    descContainer.style.display = 'none';
+    return;
+  }
+  
+  // Clear previous content
+  tabsContainer.innerHTML = '';
+  contentContainer.innerHTML = '';
+  
+  // Create tabs and content for each selected tool
+  selectedToolsData.forEach((tool, index) => {
+    // Create tab button
+    const tab = document.createElement('button');
+    tab.className = 'tool-tab' + (index === 0 ? ' active' : '');
+    tab.textContent = tool.name;
+    tab.dataset.toolIndex = index;
+    tab.addEventListener('click', function() {
+      // Remove active class from all tabs and content
+      tabsContainer.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+      contentContainer.querySelectorAll('.tool-tab-content').forEach(c => c.classList.remove('active'));
+      
+      // Add active class to clicked tab and corresponding content
+      this.classList.add('active');
+      const contentIndex = this.dataset.toolIndex;
+      contentContainer.querySelector(`.tool-tab-content[data-index="${contentIndex}"]`).classList.add('active');
+    });
+    tabsContainer.appendChild(tab);
+    
+    // Create content div
+    const content = document.createElement('div');
+    content.className = 'tool-tab-content' + (index === 0 ? ' active' : '');
+    content.dataset.index = index;
+    content.innerHTML = `
+      <div style="color:#b8b8b8; font-size:0.95rem; line-height:1.6; transition:color 0.3s;" class="tool-description-text">${tool.description}</div>
+    `;
+    contentContainer.appendChild(content);
+  });
+  
+  descContainer.style.display = 'flex';
+}
+
+function resetView() {
+  selectedTools.clear();
+  selectedBITools.clear();
+  renderTagCloud();
+  renderBubbleChart();
+  renderBITagCloud();
+  renderBIBubbleChart();
+  updateToolDescription();
+  updateBIToolDescription();
+}
+
+// BI Tools data with Apple colors and descriptions
+const biToolsData = [
+  { 
+    name: 'Microsoft Power BI', year: 2015, years: 11, customers: 375000, marketShare: 23.16, type: 'Commercial', color: '#0071e3',
+    description: '<strong>Pros:</strong><ul><li>Deep integration with Microsoft ecosystem</li><li>Strong self-service analytics capabilities</li><li>Competitive pricing and licensing</li></ul><strong>Cons:</strong><ul><li>Limited advanced analytics features</li><li>Less flexible than Tableau for complex visualizations</li><li>Performance issues with very large datasets</li></ul>'
+  },
+  { 
+    name: 'Tableau', year: 2003, years: 23, customers: 87273, marketShare: 17.89, type: 'Commercial', color: '#ff3b30',
+    description: '<strong>Pros:</strong><ul><li>Industry-leading visualization capabilities</li><li>Intuitive drag-and-drop interface</li><li>Strong community and ecosystem</li></ul><strong>Cons:</strong><ul><li>Expensive licensing costs</li><li>Steep learning curve for advanced features</li><li>Performance can be slow with large datasets</li></ul>'
+  },
+  { 
+    name: 'Qlik', year: 1993, years: 33, customers: 40000, marketShare: null, type: 'Commercial', color: '#ff9500',
+    description: '<strong>Pros:</strong><ul><li>Powerful associative data model</li><li>Excellent for complex data relationships</li><li>Strong enterprise features</li></ul><strong>Cons:</strong><ul><li>Complex setup and configuration</li><li>Higher cost compared to alternatives</li><li>Requires significant training</li></ul>'
+  },
+  { 
+    name: 'Looker', year: 2012, years: 14, customers: null, marketShare: null, type: 'Commercial', color: '#34c759',
+    description: '<strong>Pros:</strong><ul><li>Modern cloud-native architecture</li><li>Strong data modeling with LookML</li><li>Good integration with Google Cloud</li></ul><strong>Cons:</strong><ul><li>Learning curve for LookML</li><li>Limited visualization options</li><li>Higher pricing for enterprise</li></ul>'
+  },
+  { 
+    name: 'Domo', year: 2010, years: 16, customers: 2600, marketShare: null, type: 'Commercial', color: '#5ac8fa',
+    description: '<strong>Pros:</strong><ul><li>Cloud-first platform</li><li>Strong mobile capabilities</li><li>Good for real-time dashboards</li></ul><strong>Cons:</strong><ul><li>Expensive pricing model</li><li>Limited customization options</li><li>Smaller user community</li></ul>'
+  },
+  { 
+    name: 'ThoughtSpot', year: 2012, years: 14, customers: 1000, marketShare: null, type: 'Commercial', color: '#af52de',
+    description: '<strong>Pros:</strong><ul><li>AI-powered search analytics</li><li>Natural language query interface</li><li>Fast query performance</li></ul><strong>Cons:</strong><ul><li>Limited visualization options</li><li>Requires data modeling expertise</li><li>Higher cost for enterprise</li></ul>'
+  },
+  { 
+    name: 'Sisense', year: 2004, years: 22, customers: 2000, marketShare: null, type: 'Commercial', color: '#ff2d55',
+    description: '<strong>Pros:</strong><ul><li>Strong embedded analytics</li><li>Good performance with large datasets</li><li>Flexible deployment options</li></ul><strong>Cons:</strong><ul><li>Complex setup and maintenance</li><li>Steeper learning curve</li><li>Higher total cost of ownership</li></ul>'
+  },
+  { 
+    name: 'Grafana', year: 2014, years: 12, customers: 7000, marketShare: null, type: 'OSS', color: '#ff9500',
+    description: '<strong>Pros:</strong><ul><li>Open-source and free</li><li>Excellent for time-series data</li><li>Strong plugin ecosystem</li></ul><strong>Cons:</strong><ul><li>Limited traditional BI features</li><li>Requires technical expertise</li><li>Less user-friendly for business users</li></ul>'
+  },
+  { 
+    name: 'Apache Superset', year: 2015, years: 11, customers: null, marketShare: null, type: 'OSS', color: '#34c759',
+    description: '<strong>Pros:</strong><ul><li>Open-source and free</li><li>Modern web-based interface</li><li>Good SQL editor integration</li></ul><strong>Cons:</strong><ul><li>Requires technical setup</li><li>Limited enterprise support</li><li>Smaller community than commercial tools</li></ul>'
+  },
+  { 
+    name: 'Metabase', year: 2014, years: 12, customers: null, marketShare: null, type: 'OSS', color: '#5ac8fa',
+    description: '<strong>Pros:</strong><ul><li>User-friendly interface</li><li>Easy setup and deployment</li><li>Good for small to medium teams</li></ul><strong>Cons:</strong><ul><li>Limited advanced features</li><li>Performance issues at scale</li><li>Less customization options</li></ul>'
+  }
+];
+
+// Track selected BI tools
+let selectedBITools = new Set();
+
+function renderBITagCloud() {
+  const container = document.getElementById('biTagCloud');
+  container.innerHTML = biToolsData.map(tool => {
+    const isSelected = selectedBITools.has(tool.name);
+    const selectedStyle = isSelected ? 'border-color:#0071e3; opacity:1;' : 'border-color:transparent;';
+    const textColor = getTextColorForBackground(tool.color);
+    return `<span class="tag-item" data-tool="${tool.name}" style="background:${tool.color}; color:${textColor}; ${selectedStyle}" title="${tool.name} (${tool.year})">${tool.name}</span>`;
+  }).join('');
+  
+  // Add click handlers
+  container.querySelectorAll('.tag-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const toolName = this.dataset.tool;
+      if (selectedBITools.has(toolName)) {
+        selectedBITools.delete(toolName);
+      } else {
+        selectedBITools.add(toolName);
+      }
+      renderBITagCloud();
+      renderBIBubbleChart();
+      updateBIToolDescription();
+    });
+  });
+}
+
+function renderBIBubbleChart() {
+  const isDark = !document.body.classList.contains('light-mode');
+  
+  // Filter tools based on selection
+  const toolsToShow = selectedBITools.size > 0 
+    ? biToolsData.filter(tool => selectedBITools.has(tool.name))
+    : biToolsData;
+  
+  const traces = [];
+  
+  // Estimate customers where not available (use market share or reasonable estimate)
+  const processedData = toolsToShow.map(tool => {
+    let customers = tool.customers;
+    if (!customers) {
+      // Estimate based on market position or use a conservative estimate
+      if (tool.name === 'Looker') customers = 5000; // Google Cloud product, likely significant
+      else if (tool.name === 'Apache Superset') customers = 10000; // OSS, widely adopted
+      else if (tool.name === 'Metabase') customers = 5000; // OSS, popular
+      else customers = 1000; // Conservative default
+    }
+    return { ...tool, customers };
+  });
+  
+  // Create a trace for each tool with its unique Apple color
+  processedData.forEach(tool => {
+    traces.push({
+      x: [tool.year],
+      y: [tool.customers],
+      mode: 'markers',
+      type: 'scatter',
+      name: tool.name,
+      text: [tool.name],
+      hovertext: [`${tool.name}<br>Released: ${tool.year}<br>Customers: ${tool.customers ? tool.customers.toLocaleString() : 'N/A'}<br>Years: ${tool.years}${tool.marketShare ? '<br>Market Share: ' + tool.marketShare + '%' : ''}`],
+      hovertemplate: '<b>%{text}</b><br>%{hovertext}<extra></extra>',
+      marker: {
+        size: [tool.years * 2.5],
+        color: tool.color,
+        line: {
+          width: 2,
+          color: isDark ? '#ffffff' : '#000000'
+        },
+        opacity: 0.8
+      },
+      showlegend: false
+    });
+  });
+  
+  const layout = {
+    title: {
+      text: 'BI Tools: Year Released vs Customer Count',
+      font: { color: isDark ? '#ffffff' : '#000000', size: 18 }
+    },
+    xaxis: {
+      title: 'Year Released',
+      titlefont: { color: isDark ? '#ffffff' : '#000000' },
+      tickfont: { color: isDark ? '#b8b8b8' : '#666666' },
+      gridcolor: isDark ? '#333333' : '#e5e5e5',
+      range: [1990, 2020]
+    },
+    yaxis: {
+      title: 'Customer Count (log scale)',
+      titlefont: { color: isDark ? '#ffffff' : '#000000' },
+      tickfont: { color: isDark ? '#b8b8b8' : '#666666' },
+      gridcolor: isDark ? '#333333' : '#e5e5e5',
+      type: 'log'
+    },
+    plot_bgcolor: isDark ? '#1a1a1a' : '#ffffff',
+    paper_bgcolor: isDark ? '#1a1a1a' : '#ffffff',
+    font: { color: isDark ? '#ffffff' : '#000000' },
+    hovermode: 'closest',
+    legend: {
+      font: { color: isDark ? '#ffffff' : '#000000' },
+      x: 1.02,
+      y: 1
+    }
+  };
+  
+  Plotly.newPlot('biBubbleChart', traces, layout, { responsive: true });
+}
+
+// Initialize
+$(document).ready(function() {
+  renderTagCloud();
+  renderBubbleChart();
+  renderBITagCloud();
+  renderBIBubbleChart();
+  updateToolDescription();
+  updateBIToolDescription();
+});
+</script>
+</body>
+</html>
+

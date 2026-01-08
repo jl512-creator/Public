@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>2025 Annual Report - Sukee Parker</title>
+
+<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto }
+* { box-sizing:border-box; }
+#intro-section {
+  padding:3rem 120pt 2rem;
+  max-width:none;
+  margin:0 auto;
+  position:relative;
+  background:#000000;
+  transition:background 0.3s;
+}
+#intro-section::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:120pt;
+  right:120pt;
+  height:1px;
+  background:#0071e3;
+}
+body.light-mode #intro-section {
+  background:#ffffff;
+}
+body.light-mode #intro-section::after {
+  background:#0071e3;
+}
+.intro-title {
+  font-size:2rem;
+  font-weight:700;
+  margin-bottom:calc(1rem - 5px);
+  margin-top:9pt;
+  color:#ffffff;
+  transition:color 0.3s;
+}
+body.light-mode .intro-title {
+  color:#000000;
+}
+.intro-text {
+  font-size:1.0rem;
+  line-height:1.8;
+  color:#b8b8b8;
+  transition:color 0.3s;
+}
+body.light-mode .intro-text {
+  color:#666666;
+}
+.intro-text p {
+  margin-bottom:1rem;
+}
+.feature-list {
+  margin-top:1.5rem;
+  font-size:1.0rem;
+  line-height:1.8;
+}
+.feature-list ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.feature-list li {
+  padding:0.25rem 0;
+  padding-left:1.5rem;
+  position:relative;
+  color:#b8b8b8;
+  transition:color 0.3s;
+}
+body.light-mode .feature-list li {
+  color:#666666;
+}
+.feature-list li:before {
+  content:'•';
+  position:absolute;
+  left:0;
+  color:#b8b8b8;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+body.light-mode .feature-list li:before {
+  color:#666666;
+}
+#toolbar {
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:12px; 
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#000000;
+  padding:1rem 120pt;
+  border-bottom:1px solid #333333;
+  transition:all 0.3s;
+}
+body.light-mode #toolbar {
+  background:#ffffff;
+  border-bottom:1px solid #e5e5e5;
+}
+#toolbar button {
+  background:#1a1a1a;
+  border:1px solid #333333;
+  border-radius:8px;
+  padding:0.5rem 1rem;
+  color:#ffffff;
+  cursor:pointer;
+  font-size:0.9rem;
+  transition:all 0.2s;
+  font-family:inherit;
+}
+body.light-mode #toolbar button {
+  background:#f5f5f5;
+  border-color:#e5e5e5;
+  color:#000000;
+}
+#toolbar button:hover {
+  background:#2a2a2a;
+  border-color:#0071e3;
+}
+body.light-mode #toolbar button:hover {
+  background:#e8e8e8;
+  border-color:#0071e3;
+}
+#container {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  padding:2rem 120pt;
+  background:#ffffff;
+  transition:background 0.3s;
+}
+.report-section {
+  background:#ffffff;
+  border-radius:12px;
+  border:1px solid #e5e5e5;
+  padding:1.5rem;
+  transition:all 0.3s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+body.light-mode .report-section {
+  background:#ffffff;
+  border-color:#e5e5e5;
+}
+body.dark-mode .report-section {
+  background:#ffffff;
+  border-color:#e5e5e5;
+}
+.section-title {
+  font-size:1.1rem;
+  font-weight:600;
+  margin-bottom:1rem;
+  color:#000000;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  transition:color 0.3s;
+}
+.radar-chart-container {
+  width:100%;
+  height:300px;
+  margin-bottom:1.5rem;
+}
+.tag-cloud {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.5rem;
+  margin-top:1rem;
+}
+.tag-item {
+  padding:0.5rem 1rem;
+  background:#8b5cf6;
+  color:#ffffff;
+  border-radius:20px;
+  font-size:0.85rem;
+  font-weight:500;
+}
+.event-list {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.event-list li {
+  padding:0.5rem 0;
+  color:#666666;
+  border-bottom:1px solid #e5e5e5;
+  transition:color 0.3s;
+}
+.event-list li:last-child {
+  border-bottom:none;
+}
+.personal-name {
+  font-size:2.5rem;
+  font-weight:700;
+  color:#000000;
+  margin-bottom:0.5rem;
+  transition:color 0.3s;
+}
+.report-year {
+  font-size:3.5rem;
+  font-weight:700;
+  color:#8b5cf6;
+  margin-bottom:1.5rem;
+}
+.stat-box {
+  background:#ffffff;
+  border-radius:8px;
+  padding:2rem;
+  text-align:center;
+  margin-bottom:1rem;
+  position:relative;
+}
+body.light-mode .stat-box {
+  background:#f5f5f5;
+}
+.stat-number {
+  font-size:3rem;
+  font-weight:700;
+  color:#000000;
+  margin-bottom:0.5rem;
+}
+.stat-label {
+  font-size:0.9rem;
+  color:#666666;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.cost-item {
+  padding:0.5rem 0;
+  color:#666666;
+  border-bottom:1px solid #e5e5e5;
+  display:flex;
+  justify-content:space-between;
+  transition:color 0.3s;
+}
+.cost-item:last-child {
+  border-bottom:none;
+}
+.cost-amount {
+  font-weight:600;
+  color:#0071e3;
+}
+.mood-calendar-wrapper {
+  display:flex;
+  gap:1rem;
+  margin-top:1rem;
+}
+.mood-calendar-container {
+  flex:1;
+}
+.mood-calendar-header {
+  display:grid;
+  grid-template-columns:40px repeat(12, 1fr);
+  gap:2px;
+  margin-bottom:4px;
+}
+.month-label {
+  font-size:0.7rem;
+  color:#666666;
+  text-align:center;
+  font-weight:500;
+}
+.mood-calendar {
+  display:grid;
+  grid-template-columns:40px repeat(31, 1fr);
+  gap:2px;
+}
+.month-row {
+  display:contents;
+}
+.day-label {
+  font-size:0.65rem;
+  color:#999999;
+  text-align:center;
+  padding:2px 0;
+}
+.mood-bar-chart {
+  width:60px;
+}
+.mood-day {
+  width:100%;
+  aspect-ratio:1;
+  border-radius:2px;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.mood-day:hover {
+  transform:scale(1.2);
+  z-index:10;
+  position:relative;
+}
+.mood-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-top:1rem;
+  font-size:0.85rem;
+}
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+}
+.legend-color {
+  width:16px;
+  height:16px;
+  border-radius:3px;
+}
+.habit-item {
+  padding:0.5rem 0;
+  color:#666666;
+  border-bottom:1px solid #e5e5e5;
+  display:flex;
+  justify-content:space-between;
+  transition:color 0.3s;
+}
+.habit-item:last-child {
+  border-bottom:none;
+}
+.habit-time {
+  font-weight:600;
+  color:#8b5cf6;
+}
+.metric-box {
+  background:#ffffff;
+  border-radius:8px;
+  padding:1.5rem;
+  text-align:center;
+  margin-bottom:1rem;
+}
+body.light-mode .metric-box {
+  background:#f5f5f5;
+}
+.metric-number {
+  font-size:2.5rem;
+  font-weight:700;
+  color:#000000;
+  margin-bottom:0.5rem;
+}
+.metric-label {
+  font-size:0.85rem;
+  color:#666666;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+@media (max-width: 1200px) {
+  #container {
+    grid-template-columns:1fr;
+  }
+  #intro-section { padding:3rem 60pt 2rem; }
+  #toolbar { padding:1rem 60pt; }
+  #container { padding:2rem 60pt; }
+}
+</style>
+</head>
+
+<body class="dark-mode">
+<div id="intro-section">
+  <div class="intro-title">2025 Annual Report</div>
+  <div style="font-size:0.9rem; color:#b8b8b8; font-style:italic; margin-top:calc(0.25rem - 3px); margin-bottom:1.5rem; transition:color 0.3s;">
+    Personal insights and analytics for the year
+  </div>
+  
+  <div class="intro-text">
+    <p>
+      This annual report provides a comprehensive overview of personal activities, habits, spending, travel, and mood patterns throughout 2025. Explore your life metrics, top activities, and trends to gain insights into your personal growth and experiences.
+    </p>
+  </div>
+  
+  <div class="feature-list">
+    <strong style="display:block; margin-bottom:calc(0.75rem - 5px);">Featuring:</strong>
+    <ul>
+      <li>Life balance radar chart analysis</li>
+      <li>Monthly mood and activity tracking</li>
+      <li>Travel and spending analytics</li>
+    </ul>
+  </div>
+</div>
+
+<div id="toolbar">
+<button onclick="setLight()">Light</button>
+<button onclick="setDark()">Dark</button>
+<button onclick="resetView()">Reset</button>
+<button onclick="exportRadarSVG()">Export Radar SVG</button>
+<button onclick="exportBarChartSVG()">Export Bar Chart SVG</button>
+<button onclick="exportAllSVG()">Export All as SVG</button>
+
+<span id="dataNote" style="margin-left:auto">
+2025 Annual Report · Personal Analytics
+</span>
+</div>
+
+<div id="container">
+  <!-- Left Column -->
+  <div style="display:flex; flex-direction:column; gap:2rem;">
+    <!-- Radar Chart Section -->
+    <div class="report-section">
+      <div class="section-title">Life Balance</div>
+      <div id="radarChart" class="radar-chart-container"></div>
+    </div>
+    
+    <!-- Top Tags -->
+    <div class="report-section">
+      <div class="section-title">Top Tags</div>
+      <div class="tag-cloud" id="topTags"></div>
+    </div>
+    
+    <!-- Event of Year -->
+    <div class="report-section">
+      <div class="section-title">Event of Year</div>
+      <ul class="event-list" id="eventList"></ul>
+    </div>
+    
+    <!-- Personal Info & Spending -->
+    <div class="report-section">
+      <div class="personal-name">Sukee Parker</div>
+      <div class="report-year">2025 Annual Report</div>
+      
+      <div style="margin-bottom:1.5rem;">
+        <div style="font-size:1.5rem; font-weight:600; color:#000000; margin-bottom:0.5rem; transition:color 0.3s;">Total Spending</div>
+        <div style="font-size:2rem; font-weight:700; color:#0071e3;">$953</div>
+      </div>
+      
+      <div style="margin-bottom:1.5rem;">
+        <div class="section-title" style="margin-bottom:0.75rem;">Top Cost Habits</div>
+        <div id="costHabits"></div>
+      </div>
+      
+      <!-- Mood Calendar -->
+      <div>
+        <div class="section-title" style="margin-bottom:0.75rem;">Monthly Activity/Mood Tracker</div>
+        <div class="mood-calendar-wrapper">
+          <div class="mood-calendar-container">
+            <div id="moodCalendarHeader" class="mood-calendar-header"></div>
+            <div id="moodCalendar" class="mood-calendar"></div>
+          </div>
+          <div id="moodBarChart" class="mood-bar-chart"></div>
+        </div>
+        <div class="mood-legend" id="moodLegend"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Right Column -->
+  <div style="display:flex; flex-direction:column; gap:2rem;">
+    <!-- Countries Visited -->
+    <div class="report-section">
+      <div class="section-title">Countries Visited</div>
+      <div class="tag-cloud" id="countriesList"></div>
+      <div class="stat-box" style="margin-top:1.5rem;">
+        <div class="stat-number">16</div>
+        <div class="stat-label">Countries Visited</div>
+        <div style="position:absolute; top:0.5rem; right:0.5rem; background:#8b5cf6; color:#ffffff; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.75rem; font-weight:600;">[2+]</div>
+      </div>
+    </div>
+    
+    <!-- New Countries -->
+    <div class="report-section">
+      <div class="section-title">New Countries</div>
+      <ul class="event-list" id="newCountries"></ul>
+    </div>
+    
+    <!-- Key Metrics -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;">
+      <div class="metric-box">
+        <div class="metric-number">15+</div>
+        <div class="metric-label">Habits Part of Me</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-number" style="color:#34c759;">378</div>
+        <div class="metric-label">Hiking Steps Per Day</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-number">26</div>
+        <div class="metric-label">Buckets Completed</div>
+      </div>
+    </div>
+    
+    <!-- Top Time-Consuming Habits -->
+    <div class="report-section">
+      <div class="section-title">Top Time-Consuming Habits</div>
+      <div id="timeHabits"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Sample data - replace with actual data
+const reportData = {
+  lifeBalance: {
+    fun: 4.6,
+    family: 3.3,
+    health: 10.0,
+    growth: 2.2,
+    career: 1.5,
+    social: 3.1
+  },
+  topTags: [
+    { name: 'Travel', count: 12 },
+    { name: 'Health', count: 7 },
+    { name: 'Family', count: 6 },
+    { name: 'Culture', count: 5 },
+    { name: 'Wellness', count: 5 },
+    { name: 'Career Basics', count: 5 },
+    { name: 'Cost', count: 5 },
+    { name: 'Hike', count: 5 },
+    { name: 'Sports', count: 4 },
+    { name: 'Mental Health', count: 4 }
+  ],
+  eventsOfYear: [
+    'US | Fish at Sea',
+    'Spain | Visit Alhambra Palace',
+    'Portugal | Cultural Landscape of Sintra',
+    'China | Visit Laojun Mountain',
+    'US | Visit Smoky Mountains at Fall',
+    'Career | Build My First iOS App',
+    'Mexico | Cancun Snorkeling with Turtle and Swim in Ceneto'
+  ],
+  totalSpending: 953,
+  costHabits: [
+    { name: 'Excercise', amount: 525 },
+    { name: 'Facial', amount: 240 },
+    { name: 'Mexico | Cancun Snorkeling with Turtle Swim in Ceneto', amount: 188 }
+  ],
+  countries: [
+    { name: 'United States', visits: 77 },
+    { name: 'China', visits: 25 },
+    { name: 'Mexico', visits: 9 },
+    { name: 'Japan', visits: 7 },
+    { name: 'United Kingdom', visits: 3 },
+    { name: 'Costa Rica', visits: 3 },
+    { name: 'Portugal', visits: 2 },
+    { name: 'South Korea', visits: 2 },
+    { name: 'Netherlands', visits: 2 },
+    { name: 'Austria', visits: 2 },
+    { name: 'Spain', visits: 1 },
+    { name: 'Australia', visits: 1 },
+    { name: 'Canada', visits: 1 },
+    { name: 'Germany', visits: 1 },
+    { name: 'Kenya', visits: 1 },
+    { name: 'Hungary', visits: 1 }
+  ],
+  newCountries: ['Portugal', 'Spain'],
+  timeHabits: [
+    { name: 'Morning Walk', hours: 23 },
+    { name: 'Excercise', hours: 11 },
+    { name: 'Family Call', hours: 8 }
+  ],
+  moodData: {
+    happy: 68.8,
+    sad: 6.6,
+    angry: 1.8,
+    sick: 5.1,
+    peace: 16.8,
+    stressed: 0.9
+  }
+};
+
+// Generate mood calendar data (365 days)
+function generateMoodCalendar() {
+  const moods = ['happy', 'sad', 'angry', 'sick', 'peace', 'stressed'];
+  const weights = [0.688, 0.066, 0.018, 0.051, 0.168, 0.009];
+  const calendar = [];
+  
+  for (let i = 0; i < 365; i++) {
+    const rand = Math.random();
+    let cumulative = 0;
+    for (let j = 0; j < moods.length; j++) {
+      cumulative += weights[j];
+      if (rand <= cumulative) {
+        calendar.push(moods[j]);
+        break;
+      }
+    }
+  }
+  
+  return calendar;
+}
+
+// Render radar chart with comparison lines
+function renderRadarChart() {
+  const data = reportData.lifeBalance;
+  
+  // Main data trace (red line)
+  const trace1 = {
+    type: 'scatterpolar',
+    r: [data.fun, data.family, data.health, data.growth, data.career, data.social, data.fun],
+    theta: ['FUN', 'FAMILY', 'HEALTH', 'GROWTH', 'CAREER', 'SOCIAL', 'FUN'],
+    fill: 'toself',
+    line: { color: '#ff453a', width: 2 },
+    marker: { size: 8, color: '#ff453a' },
+    name: 'Current'
+  };
+  
+  // Comparison/target trace (blue line) - lower values
+  const trace2 = {
+    type: 'scatterpolar',
+    r: [data.fun * 0.7, data.family * 0.8, data.health * 0.9, data.growth * 0.6, data.career * 0.5, data.social * 0.7, data.fun * 0.7],
+    theta: ['FUN', 'FAMILY', 'HEALTH', 'GROWTH', 'CAREER', 'SOCIAL', 'FUN'],
+    fill: 'toself',
+    line: { color: '#0071e3', width: 2 },
+    marker: { size: 8, color: '#0071e3' },
+    name: 'Previous',
+    opacity: 0.6
+  };
+  
+  const layout = {
+    polar: {
+      radialaxis: {
+        visible: true,
+        range: [0, 10],
+        tickfont: { color: '#666666', size: 10 },
+        gridcolor: '#e5e5e5'
+      },
+      angularaxis: {
+        tickfont: { color: '#000000', size: 12, weight: 'bold' },
+        linecolor: '#e5e5e5'
+      },
+      bgcolor: '#ffffff'
+    },
+    plot_bgcolor: '#ffffff',
+    paper_bgcolor: '#ffffff',
+    font: { color: '#000000' },
+    margin: { t: 30, b: 30, l: 30, r: 30 },
+    showlegend: false
+  };
+  
+  Plotly.newPlot('radarChart', [trace1, trace2], layout, { responsive: true });
+}
+
+// Render top tags
+function renderTopTags() {
+  const container = document.getElementById('topTags');
+  container.innerHTML = reportData.topTags.map(tag => 
+    `<span class="tag-item">${tag.name} ${tag.count}</span>`
+  ).join('');
+}
+
+// Render events
+function renderEvents() {
+  const container = document.getElementById('eventList');
+  container.innerHTML = reportData.eventsOfYear.map(event => 
+    `<li>${event}</li>`
+  ).join('');
+}
+
+// Render cost habits
+function renderCostHabits() {
+  const container = document.getElementById('costHabits');
+  container.innerHTML = reportData.costHabits.map(habit => 
+    `<div class="cost-item">
+      <span>${habit.name}</span>
+      <span class="cost-amount">$${habit.amount}</span>
+    </div>`
+  ).join('');
+}
+
+// Generate mood data organized by months
+function generateMonthlyMoodData() {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const moods = ['happy', 'sad', 'angry', 'sick', 'peace', 'stressed'];
+  const weights = [0.688, 0.066, 0.018, 0.051, 0.168, 0.009];
+  
+  const monthlyData = [];
+  let dayIndex = 0;
+  
+  for (let month = 0; month < 12; month++) {
+    const monthData = {
+      name: months[month],
+      days: []
+    };
+    
+    for (let day = 0; day < daysInMonth[month]; day++) {
+      const rand = Math.random();
+      let cumulative = 0;
+      let selectedMood = 'happy';
+      
+      for (let j = 0; j < moods.length; j++) {
+        cumulative += weights[j];
+        if (rand <= cumulative) {
+          selectedMood = moods[j];
+          break;
+        }
+      }
+      
+      monthData.days.push({
+        day: day + 1,
+        mood: selectedMood,
+        dayIndex: dayIndex++
+      });
+    }
+    
+    monthlyData.push(monthData);
+  }
+  
+  return monthlyData;
+}
+
+// Render mood calendar organized by months
+function renderMoodCalendar() {
+  const monthlyData = generateMonthlyMoodData();
+  const container = document.getElementById('moodCalendar');
+  const header = document.getElementById('moodCalendarHeader');
+  const moodColors = {
+    happy: '#34c759',
+    sad: '#8e8e93',
+    angry: '#ff453a',
+    sick: '#8b5cf6',
+    peace: '#0071e3',
+    stressed: '#ff9500'
+  };
+  
+  // Render month headers
+  header.innerHTML = '<div></div>' + monthlyData.map(m => 
+    `<div class="month-label">${m.name}</div>`
+  ).join('');
+  
+  // Render calendar grid
+  let html = '';
+  const maxDays = 31;
+  
+  for (let day = 0; day < maxDays; day++) {
+    // Day label
+    html += `<div class="day-label">${day + 1}</div>`;
+    
+    // Days for each month
+    monthlyData.forEach(month => {
+      if (day < month.days.length) {
+        const dayData = month.days[day];
+        html += `<div class="mood-day" style="background:${moodColors[dayData.mood]};" title="${month.name} ${dayData.day}: ${dayData.mood}"></div>`;
+      } else {
+        html += '<div></div>'; // Empty cell for months with fewer days
+      }
+    });
+  }
+  
+  container.innerHTML = html;
+  
+  // Render monthly bar chart
+  const monthlyCounts = monthlyData.map(month => {
+    const moodCounts = {};
+    month.days.forEach(day => {
+      moodCounts[day.mood] = (moodCounts[day.mood] || 0) + 1;
+    });
+    return moodCounts.peace || 0; // Using 'peace' for the bar chart as shown in image
+  });
+  
+  const barTrace = {
+    type: 'bar',
+    x: monthlyData.map(m => m.name),
+    y: monthlyCounts,
+    marker: { color: '#8b5cf6' },
+    orientation: 'v'
+  };
+  
+  const barLayout = {
+    plot_bgcolor: '#ffffff',
+    paper_bgcolor: '#ffffff',
+    font: { color: '#000000', size: 10 },
+    margin: { t: 10, b: 30, l: 10, r: 10 },
+    xaxis: { 
+      showticklabels: true,
+      tickfont: { size: 8 },
+      tickangle: -45
+    },
+    yaxis: { 
+      showticklabels: false,
+      showgrid: false
+    },
+    showlegend: false
+  };
+  
+  Plotly.newPlot('moodBarChart', [barTrace], barLayout, { responsive: true, displayModeBar: false });
+  
+  // Render legend
+  const legend = document.getElementById('moodLegend');
+  legend.innerHTML = Object.entries(reportData.moodData).map(([mood, percent]) => 
+    `<div class="legend-item">
+      <div class="legend-color" style="background:${moodColors[mood]};"></div>
+      <span style="color:#666666;">${mood.charAt(0).toUpperCase() + mood.slice(1)} ${percent}%</span>
+    </div>`
+  ).join('');
+}
+
+// Render countries
+function renderCountries() {
+  const container = document.getElementById('countriesList');
+  container.innerHTML = reportData.countries.map(country => 
+    `<span class="tag-item">${country.name} (${country.visits})</span>`
+  ).join('');
+}
+
+// Render new countries
+function renderNewCountries() {
+  const container = document.getElementById('newCountries');
+  container.innerHTML = reportData.newCountries.map(country => 
+    `<li>${country}</li>`
+  ).join('');
+}
+
+// Render time habits
+function renderTimeHabits() {
+  const container = document.getElementById('timeHabits');
+  container.innerHTML = reportData.timeHabits.map(habit => 
+    `<div class="habit-item">
+      <span>${habit.name}</span>
+      <span class="habit-time">${habit.hours} hrs</span>
+    </div>`
+  ).join('');
+}
+
+// Render all
+function renderAll() {
+  renderRadarChart();
+  renderTopTags();
+  renderEvents();
+  renderCostHabits();
+  renderMoodCalendar();
+  renderCountries();
+  renderNewCountries();
+  renderTimeHabits();
+}
+
+function setDark() {
+  document.body.classList.remove('light-mode');
+  document.body.classList.add('dark-mode');
+  renderAll();
+}
+
+function setLight() {
+  document.body.classList.remove('dark-mode');
+  document.body.classList.add('light-mode');
+  renderAll();
+}
+
+function resetView() {
+  renderAll();
+}
+
+// Export functions
+function exportRadarSVG() {
+  Plotly.downloadImage('radarChart', {
+    format: 'svg',
+    width: 800,
+    height: 600,
+    filename: 'life-balance-radar-chart'
+  });
+}
+
+function exportBarChartSVG() {
+  Plotly.downloadImage('moodBarChart', {
+    format: 'svg',
+    width: 400,
+    height: 300,
+    filename: 'monthly-mood-bar-chart'
+  });
+}
+
+function exportAllSVG() {
+  // Export radar chart
+  setTimeout(() => {
+    Plotly.downloadImage('radarChart', {
+      format: 'svg',
+      width: 800,
+      height: 600,
+      filename: 'life-balance-radar-chart'
+    });
+  }, 100);
+  
+  // Export bar chart
+  setTimeout(() => {
+    Plotly.downloadImage('moodBarChart', {
+      format: 'svg',
+      width: 400,
+      height: 300,
+      filename: 'monthly-mood-bar-chart'
+    });
+  }, 500);
+  
+  // Export mood calendar as SVG
+  setTimeout(() => {
+    exportMoodCalendarSVG();
+  }, 1000);
+}
+
+function exportMoodCalendarSVG() {
+  const monthlyData = generateMonthlyMoodData();
+  const moodColors = {
+    happy: '#34c759',
+    sad: '#8e8e93',
+    angry: '#ff453a',
+    sick: '#8b5cf6',
+    peace: '#0071e3',
+    stressed: '#ff9500'
+  };
+  
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const cellSize = 12;
+  const cellGap = 2;
+  const dayLabelWidth = 40;
+  const monthHeaderHeight = 20;
+  const dayLabelHeight = cellSize;
+  const maxDays = 31;
+  const numMonths = 12;
+  
+  const width = dayLabelWidth + (numMonths * (cellSize + cellGap)) + 50;
+  const height = monthHeaderHeight + (maxDays * (cellSize + cellGap)) + 100;
+  
+  // Create SVG
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', width);
+  svg.setAttribute('height', height);
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  
+  // Add background
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bg.setAttribute('width', width);
+  bg.setAttribute('height', height);
+  bg.setAttribute('fill', '#ffffff');
+  svg.appendChild(bg);
+  
+  // Add title
+  const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  title.setAttribute('x', width / 2);
+  title.setAttribute('y', '25');
+  title.setAttribute('text-anchor', 'middle');
+  title.setAttribute('font-size', '16');
+  title.setAttribute('font-weight', 'bold');
+  title.setAttribute('fill', '#000000');
+  title.textContent = 'Monthly Activity/Mood Tracker';
+  svg.appendChild(title);
+  
+  // Add month headers
+  let monthX = dayLabelWidth + 10;
+  months.forEach((month, index) => {
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', monthX + (cellSize / 2));
+    text.setAttribute('y', '45');
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('font-size', '10');
+    text.setAttribute('font-weight', '500');
+    text.setAttribute('fill', '#666666');
+    text.textContent = month;
+    svg.appendChild(text);
+    monthX += cellSize + cellGap;
+  });
+  
+  // Add day labels and calendar cells
+  let dayY = monthHeaderHeight + 30;
+  for (let day = 0; day < maxDays; day++) {
+    // Day label
+    const dayLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    dayLabel.setAttribute('x', '5');
+    dayLabel.setAttribute('y', dayY + (cellSize / 2) + 4);
+    dayLabel.setAttribute('font-size', '9');
+    dayLabel.setAttribute('fill', '#999999');
+    dayLabel.textContent = (day + 1).toString();
+    svg.appendChild(dayLabel);
+    
+    // Calendar cells for each month
+    let monthX = dayLabelWidth + 10;
+    monthlyData.forEach(month => {
+      if (day < month.days.length) {
+        const dayData = month.days[day];
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', monthX);
+        rect.setAttribute('y', dayY);
+        rect.setAttribute('width', cellSize);
+        rect.setAttribute('height', cellSize);
+        rect.setAttribute('fill', moodColors[dayData.mood]);
+        rect.setAttribute('rx', '2');
+        svg.appendChild(rect);
+      }
+      monthX += cellSize + cellGap;
+    });
+    
+    dayY += cellSize + cellGap;
+  }
+  
+  // Add legend
+  let legendX = 10;
+  let legendY = height - 60;
+  Object.entries(reportData.moodData).forEach(([mood, percent]) => {
+    // Color box
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', legendX);
+    rect.setAttribute('y', legendY);
+    rect.setAttribute('width', '16');
+    rect.setAttribute('height', '16');
+    rect.setAttribute('fill', moodColors[mood]);
+    rect.setAttribute('rx', '3');
+    svg.appendChild(rect);
+    
+    // Text
+    const legendText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    legendText.setAttribute('x', legendX + 22);
+    legendText.setAttribute('y', legendY + 12);
+    legendText.setAttribute('font-size', '11');
+    legendText.setAttribute('fill', '#666666');
+    legendText.textContent = mood.charAt(0).toUpperCase() + mood.slice(1) + ' ' + percent + '%';
+    svg.appendChild(legendText);
+    
+    legendX += 140;
+    if (legendX > width - 100) {
+      legendX = 10;
+      legendY += 20;
+    }
+  });
+  
+  // Convert to blob and download
+  const svgData = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([svgData], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'mood-calendar.svg';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+// Initialize
+$(document).ready(function() {
+  renderAll();
+});
+</script>
+</body>
+</html>
+

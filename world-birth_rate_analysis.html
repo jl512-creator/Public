@@ -1,0 +1,1370 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Crude Birth Rate by Country</title>
+
+<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+<style>
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto }
+* { box-sizing:border-box; }
+#intro-section {
+  padding:3rem 120pt 2rem;
+  max-width:none;
+  margin:0 auto;
+  position:relative;
+}
+#intro-section::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:120pt;
+  right:120pt;
+  height:1px;
+  background:#9ca3af;
+}
+.intro-title {
+  font-size:2rem;
+  font-weight:700;
+  margin-bottom:calc(1rem - 5px);
+  margin-top:9pt;
+}
+.intro-content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:start;
+  align-content:start;
+}
+.intro-content > div {
+  align-self:start;
+}
+.intro-text {
+  font-size:1.1rem;
+  line-height:1.8;
+}
+.intro-text p {
+  margin-bottom:1rem;
+}
+.definition-box {
+  background:#2d2d2d;
+  padding:0.75rem 1rem;
+  margin-top:1.5rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+.light .definition-box {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+}
+.definition-header {
+  display:flex;
+  align-items:center;
+  padding:0;
+  background:transparent;
+  border:none;
+  width:100%;
+  margin-bottom:0.5rem;
+}
+.definition-title-text {
+  font-weight:600;
+  font-size:1rem;
+  color:#e5e7eb;
+  flex:1;
+}
+.light .definition-title-text {
+  color:#1a1a1a;
+}
+.definition-content {
+  display:block;
+  padding:0;
+}
+.definition-content p {
+  margin-bottom:0.75rem;
+  color:#e5e7eb;
+  line-height:1.8;
+  font-size:1rem;
+}
+.light .definition-content p {
+  color:#1a1a1a;
+}
+.definition-title {
+  font-weight:700;
+  margin-bottom:0.5rem;
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+}
+.formula {
+  background:rgba(0,0,0,0.2);
+  padding:1rem;
+  border-radius:4px;
+  font-family:'Courier New',monospace;
+  margin:0.75rem 0;
+  font-size:0.95rem;
+  line-height:1.6;
+}
+.feature-list {
+  margin-top:1.5rem;
+  font-size:1.0rem;
+  line-height:1.8;
+}
+.feature-list ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.feature-list li {
+  padding:0.25rem 0;
+  padding-left:1.5rem;
+  position:relative;
+}
+.feature-list li:before {
+  content:'•';
+  position:absolute;
+  left:0;
+  color:#94a3b8;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+.palette-info {
+  margin-top:1.5rem;
+  padding:1rem 2rem;
+  background:rgba(139,92,246,0.05);
+  border-radius:8px;
+  border:1px solid rgba(139,92,246,0.2);
+}
+.palette-info-title {
+  font-weight:600;
+  font-size:0.8rem;
+  margin-bottom:0.75rem;
+  color:#94a3b8;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.palette-scale {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  margin-bottom:0.5rem;
+  flex-wrap:wrap;
+}
+.palette-item {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:0.65rem;
+}
+.palette-color {
+  width:12px;
+  height:12px;
+  border-radius:3px;
+  border:1px solid rgba(255,255,255,0.1);
+  flex-shrink:0;
+}
+.palette-label {
+  color:#94a3b8;
+  font-size:0.7rem;
+}
+.light .palette-info {
+  background:rgba(139,92,246,0.05);
+  border-color:rgba(139,92,246,0.2);
+}
+.light .palette-info-title,
+.light .palette-label {
+  color:#64748b;
+}
+.highlight {
+  padding:2px 6px;
+  border-radius:3px;
+  font-weight:500;
+}
+.highlight.purple {
+  background:#ff453a;
+  color:#fff;
+}
+.highlight.teal {
+  background:#66BB6A;
+  color:#fff;
+}
+#toolbar { 
+  padding:10px 120pt 10px 120pt; 
+  position:relative;
+}
+#toolbar {
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:12px; 
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--bg-color, #020617);
+}
+.dark #toolbar { background:#020617; }
+.light #toolbar { background:#ffffff; }
+#toolbar button {
+  background:#2d2d2d;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px;
+  padding:0.5rem 1rem;
+  color:#e5e7eb;
+  cursor:pointer;
+  font-size:0.9rem;
+  transition:all 0.2s;
+}
+#toolbar::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:calc(120pt + 4rem);
+  right:120pt;
+  height:1px;
+  background:#9ca3af;
+}
+#toolbar button:hover {
+  background:#3d3d3d;
+  border-color:rgba(255,255,255,0.3);
+}
+.light #toolbar button {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+  color:#1a1a1a;
+}
+.light #toolbar button:hover {
+  background:#e8e8e8;
+}
+#container { display:flex; height:calc(100vh - 280px); padding:0 120pt }
+#table { width:35%; padding:10px }
+#map { width:65% }
+
+#avgBanner {
+  padding:8px 10px;
+  margin-bottom:8px;
+  border-radius:6px;
+  background:#f1f5f9;
+  font-weight:600;
+}
+
+.light { background:#ffffff; color:#000 }
+.dark { background:#020617; color:#e5e7eb }
+.dark #intro-section { color:#e5e7eb }
+.dark #avgBanner { background:#2d2d2d }
+.dark table.dataTable { color:#e5e7eb }
+.light #intro-section { color:#000 }
+
+.dataTables_wrapper {
+  margin-bottom:1rem;
+}
+.dataTables_wrapper .top {
+  display:block;
+  margin-bottom:0.75rem;
+}
+.dataTables_wrapper .dataTables_length {
+  float:none;
+  margin:0;
+  display:inline-block !important;
+  visibility:visible !important;
+}
+.dataTables_wrapper .dataTables_length label {
+  display:inline-flex !important;
+  align-items:center;
+  gap:0.5rem;
+  margin:0;
+  color:#e5e7eb;
+  font-size:0.9rem;
+}
+.dataTables_wrapper .dataTables_length select {
+  margin:0 0.5rem;
+  display:inline-block !important;
+  visibility:visible !important;
+}
+.dataTables_wrapper .dataTables_filter {
+  float:none;
+  text-align:left;
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  margin:0;
+}
+.dataTables_wrapper .dataTables_filter input {
+  width:100px;
+}
+.filter-selected-btn {
+  padding:0.5rem 1rem;
+  background:#2d2d2d;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:6px;
+  color:#e5e7eb;
+  cursor:pointer;
+  font-size:0.9rem;
+  transition:all 0.2s;
+}
+.filter-selected-btn:hover {
+  background:#3d3d3d;
+  border-color:rgba(255,255,255,0.3);
+}
+.filter-selected-btn.active {
+  background:#66BB6A;
+  border-color:#66BB6A;
+  color:#fff;
+  font-weight:600;
+}
+.light .filter-selected-btn {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+  color:#1a1a1a;
+}
+.light .filter-selected-btn:hover {
+  background:#e8e8e8;
+  border-color:rgba(0,0,0,0.4);
+}
+.light .filter-selected-btn.active {
+  background:#66BB6A;
+  border-color:#66BB6A;
+  color:#fff;
+}
+.dataTables_wrapper .dataTables_info {
+  float:none;
+  padding-top:0.755em;
+  display:inline-block;
+  margin-right:1rem;
+}
+.dataTables_wrapper .dataTables_paginate {
+  float:none;
+  text-align:left;
+  padding-top:0.755em;
+  display:inline-block;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.previous {
+  position:relative;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.previous a {
+  font-size:0.9rem !important;
+  display:block;
+  width:100%;
+  height:100%;
+  position:relative;
+  z-index:1;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.previous::before {
+  display:none;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.next {
+  position:relative;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.next a {
+  font-size:0.9rem !important;
+  display:block;
+  width:100%;
+  height:100%;
+  position:relative;
+  z-index:1;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.next::after {
+  display:none;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  padding:0.5em 0.75em;
+  margin:0 0.25em;
+  border-radius:4px;
+  color:#e5e7eb !important;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.2);
+  font-size:0.9rem;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background:#2d2d2d;
+  border-color:rgba(255,255,255,0.3);
+  color:#ffffff !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled) {
+  background:#3d3d3d;
+  border-color:rgba(255,255,255,0.4);
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+  opacity:0.5;
+  cursor:not-allowed;
+}
+.light .dataTables_wrapper .dataTables_paginate .paginate_button {
+  color:#1a1a1a !important;
+  border-color:rgba(0,0,0,0.2);
+}
+.light .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.3);
+  color:#1a1a1a !important;
+}
+.light .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled) {
+  background:#e8e8e8;
+  border-color:rgba(0,0,0,0.4);
+}
+.dataTables_wrapper .dataTables_length label {
+  display:inline-flex !important;
+  align-items:center;
+  gap:0.5rem;
+  margin:0;
+  color:#e5e7eb;
+  font-size:0.9rem;
+}
+.dataTables_wrapper .dataTables_filter label {
+  color:#e5e7eb;
+  font-size:0.9rem;
+  margin:0;
+  display:flex;
+  align-items:center;
+  margin-right:0.5rem;
+}
+.dataTables_wrapper .dataTables_length select {
+  background:#2d2d2d !important;
+  border:1px solid rgba(255,255,255,0.2) !important;
+  border-radius:6px !important;
+  padding:0.5rem !important;
+  color:#e5e7eb !important;
+  margin:0 !important;
+  font-size:0.9rem !important;
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:auto !important;
+  min-width:60px !important;
+  height:auto !important;
+}
+.dataTables_wrapper .dataTables_filter input {
+  background:#2d2d2d;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:6px;
+  padding:0.5rem 0.75rem;
+  color:#e5e7eb;
+  margin-left:0.5rem;
+  font-size:0.9rem;
+}
+.dataTables_wrapper .dataTables_filter input:focus {
+  outline:none;
+  border-color:rgba(255,255,255,0.4);
+}
+.light .dataTables_wrapper .dataTables_length label {
+  display:inline-flex !important;
+  align-items:center;
+  gap:0.5rem;
+  margin:0;
+  color:#e5e7eb;
+  font-size:0.9rem;
+}
+.light .dataTables_wrapper .dataTables_filter label {
+  color:#1a1a1a;
+}
+.light .dataTables_wrapper .dataTables_length select,
+.light .dataTables_wrapper .dataTables_filter input {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+  color:#1a1a1a;
+}
+.light .dataTables_wrapper .dataTables_filter input:focus {
+  border-color:rgba(0,0,0,0.4);
+}
+
+table.dataTable {
+  background:transparent;
+  border-collapse:separate;
+  border-spacing:0;
+}
+table.dataTable thead th {
+  background:transparent;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  padding:0.4rem 0.5rem;
+  font-weight:600;
+  color:#e5e7eb;
+  white-space:normal;
+  line-height:1.3;
+}
+table.dataTable tbody td {
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  padding:0.4rem 0.5rem;
+  color:#e5e7eb;
+  line-height:1.3;
+}
+table.dataTable th:nth-child(1), table.dataTable td:nth-child(1) { width:40px; text-align:center; }
+table.dataTable th:nth-child(3), table.dataTable td:nth-child(3) { min-width:180px; }
+table.dataTable th:nth-child(4), table.dataTable td:nth-child(4) { width:70px; font-size:0.85rem; text-align:right; }
+table.dataTable th:nth-child(5), table.dataTable td:nth-child(5) { width:75px; font-size:0.85rem; text-align:right; }
+.country-checkbox {
+  cursor:pointer;
+  width:16px;
+  height:16px;
+}
+#selectAllCheckbox {
+  cursor:pointer;
+  width:16px;
+  height:16px;
+}
+table.dataTable tbody tr:hover {
+  background:rgba(255,255,255,0.05);
+}
+.dark table.dataTable thead th {
+  border-bottom-color:rgba(255,255,255,0.1);
+  color:#e5e7eb;
+}
+.dark table.dataTable tbody td {
+  border-bottom-color:rgba(255,255,255,0.05);
+  color:#e5e7eb;
+}
+.light table.dataTable thead th {
+  border-bottom-color:rgba(0,0,0,0.1);
+  color:#1a1a1a;
+}
+.light table.dataTable tbody td {
+  border-bottom-color:rgba(0,0,0,0.05);
+  color:#1a1a1a;
+}
+.light table.dataTable tbody tr:hover {
+  background:rgba(0,0,0,0.02);
+}
+
+tr.selectedRow { background-color:#dbeafe !important; }
+.dark tr.selectedRow { background-color:#1e3a8a !important; }
+
+input[type=range] { 
+  width:260px;
+  height:6px;
+  -webkit-appearance:none;
+  appearance:none;
+  background:transparent;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width:100%;
+  height:6px;
+  background:#2d2d2d;
+  border-radius:3px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:16px;
+  height:16px;
+  background:#94a3b8;
+  border-radius:50%;
+  border:2px solid #2d2d2d;
+  cursor:pointer;
+  margin-top:-5px;
+}
+input[type=range]::-moz-range-track {
+  width:100%;
+  height:6px;
+  background:#2d2d2d;
+  border-radius:3px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+input[type=range]::-moz-range-thumb {
+  width:16px;
+  height:16px;
+  background:#94a3b8;
+  border-radius:50%;
+  border:2px solid #2d2d2d;
+  cursor:pointer;
+}
+input[type=range]::-ms-track {
+  width:100%;
+  height:6px;
+  background:transparent;
+  border-color:transparent;
+  color:transparent;
+}
+input[type=range]::-ms-fill-lower,
+input[type=range]::-ms-fill-upper {
+  background:#2d2d2d;
+  border-radius:3px;
+}
+input[type=range]::-ms-thumb {
+  width:16px;
+  height:16px;
+  background:#94a3b8;
+  border-radius:50%;
+  border:2px solid #2d2d2d;
+  cursor:pointer;
+}
+.light input[type=range]::-webkit-slider-runnable-track {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+}
+.light input[type=range]::-webkit-slider-thumb {
+  background:#94a3b8;
+  border-color:#f5f5f5;
+}
+.light input[type=range]::-moz-range-track {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+}
+.light input[type=range]::-moz-range-thumb {
+  background:#94a3b8;
+  border-color:#f5f5f5;
+}
+.light input[type=range]::-ms-fill-lower,
+.light input[type=range]::-ms-fill-upper {
+  background:#f5f5f5;
+}
+.light input[type=range]::-ms-thumb {
+  background:#94a3b8;
+  border-color:#f5f5f5;
+}
+
+@media (max-width: 900px) {
+  #intro-section { padding:2rem 1.5rem 1.5rem; max-width:none; }
+  .intro-content { grid-template-columns:1fr; gap:2rem }
+  .intro-title { font-size:1.5rem }
+  .intro-text { font-size:1rem }
+  #container { flex-direction:column; height:calc(100vh - 400px) }
+  #table { width:100%; height:45% }
+  #map { width:100%; height:55% }
+}
+</style>
+</head>
+
+<body class="dark">
+<div id="intro-section" class="dark">
+  <div class="intro-content">
+    <div>
+      <div class="intro-title">The World Map with Crude Birth Rate</div>
+          <div style="font-size:0.9rem; color:#94a3b8; font-style:italic; margin-top:calc(0.25rem - 3px); margin-bottom:1.5rem;">
+            <a href="https://data.worldbank.org/indicator/SP.DYN.CBRT.IN" target="_blank" style="color:#94a3b8; text-decoration:underline; border-bottom:1px solid rgba(148,163,184,0.3);">World Bank Data</a> · 1960-2023
+          </div>
+      
+      <div class="feature-list">
+        <strong style="display:block; margin-bottom:calc(0.75rem - 5px);">Featuring:</strong>
+        <ul>
+          <li>Temporal filtering with Year Slider for changes over time.</li>
+          <li>Box and lasso selections for regional filtering and analysis.</li>
+          <li>Multi-select checkboxes with "Selected Only" filter to compare between countries.</li>
+          <li>Country row selections for highlighting on map.</li>
+          <li>Sortable table columns (rate, delta, name).</li>
+          <li>Theme toggles (light/dark mode).</li>
+          <li>Average calculation for selected countries.</li>
+        </ul>
+      </div>
+      
+      <div class="palette-info" style="margin-top:0.75rem;">
+        <div class="palette-info-title">Interface Color Palette</div>
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.5rem; margin-top:0.75rem;">
+          <div class="palette-item">
+            <div class="palette-color" style="background:#1a1a1a;"></div>
+            <span class="palette-label">Background</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#2d2d2d;"></div>
+            <span class="palette-label">Card/Box</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#ff453a;"></div>
+            <span class="palette-label">Accent</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#ffffff; border:1px solid rgba(0,0,0,0.1);"></div>
+            <span class="palette-label">Text Primary</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#94a3b8;"></div>
+            <span class="palette-label">Text Secondary</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#4a4a4a;"></div>
+            <span class="palette-label">Border</span>
+          </div>
+          <div class="palette-item">
+            <div class="palette-color" style="background:#66BB6A;"></div>
+            <span class="palette-label">Tech Highlight</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem; text-align:left;">
+          <span style="font-size:0.65rem; color:#94a3b8; opacity:0.7;">Design inspired by </span><a href="https://www.netflix.com" target="_blank" style="font-size:0.65rem; color:#94a3b8; text-decoration:underline; opacity:0.7;">Netflix.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p>
+        Interactive choropleth map displaying global birth rate data for <span class="highlight purple">population analysis</span>, <span class="highlight purple">healthcare planning</span>, and <span class="highlight purple">economic research</span>. Filter by year, select countries via lasso tool or table rows, and compare regional trends.
+      </p>
+      <p>
+        The visualization supports <span class="highlight teal">temporal filtering</span> through a year slider, <span class="highlight teal">geographic selection</span> via interactive map lasso, and <span class="highlight teal">data sorting</span> by birth rate, year-over-year change, or country name. Selected countries display aggregate statistics for comparison.
+      </p>
+      
+      <div class="definition-box" id="definitionBox">
+        <div class="definition-header">
+          <span class="definition-title-text">Crude Birth Rate (CBR)</span>
+        </div>
+        <div class="definition-content">
+          <p>
+            Crude Birth Rate (CBR) is a basic demographic measure that tells you how many babies are born in a population each year, relative to the size of that population. The formula is: CBR = (Number of live births in a year / Total population) × 1,000. Crude Birth Rate = the number of live births per 1,000 people in a population in a given year.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toolbar">
+<button onclick="setLight()">Light</button>
+<button onclick="setDark()">Dark</button>
+<button onclick="resetView()">Reset</button>
+
+<label><strong>Year:</strong></label>
+<input type="range" id="yearSlider" min="1960" max="2023" step="1" value="1960">
+<span id="yearLabel">1960</span>
+<span id="ageLabel" style="margin-left:0.75rem; color:#94a3b8;"></span>
+
+<span id="yearNote" style="margin-left:auto">
+World Bank · Crude Birth Rate
+</span>
+</div>
+
+<div id="container">
+<div id="table">
+<div id="avgBanner">Loading…</div>
+
+<table id="countryTable" class="display">
+<thead>
+<tr>
+<th style="width:40px;"><input type="checkbox" id="selectAllCheckbox" title="Select All"></th>
+<th>Rank</th>
+<th>Country</th>
+<th>Births<br>/ 1,000</th>
+<th>Δ Prev Yr</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="map"></div>
+</div>
+
+<script>
+let table;
+let allData = [];
+let prevData = {};
+let selectedCountries = null;
+let focusedCountry = null;
+let currentYear = 1960;
+let currentViewData = [];
+let savedMapView = null;
+let checkboxSelectedCountries = new Set(); // Countries selected via checkboxes
+let showSelectedOnly = false; // Filter to show only selected countries
+
+function fetchYear(year) {
+  // List of non-country entities to exclude
+  const excludeList = [
+    'World', 'Arab World', 'OECD members', 'European Union', 
+    'Euro area', 'Sub-Saharan Africa', 'Latin America & Caribbean',
+    'East Asia & Pacific', 'Europe & Central Asia', 'Middle East & North Africa',
+    'North America', 'South Asia', 'Sub-Saharan Africa (excluding high income)',
+    'Small island developing states', 'Other small states', 'Least developed countries',
+    'Heavily indebted poor countries', 'Fragile and conflict affected situations',
+    'Central Europe and the Baltics', 'East Asia & Pacific (excluding high income)',
+    'Europe & Central Asia (excluding high income)', 'Latin America & Caribbean (excluding high income)',
+    'Middle East & North Africa (excluding high income)', 'North America (excluding high income)',
+    'Sub-Saharan Africa (IDA & IBRD countries)', 'Upper middle income', 'Lower middle income',
+    'Low & middle income', 'Low income', 'Lower middle income', 'Upper middle income',
+    'High income', 'IBRD only', 'IDA & IBRD total', 'IDA total', 'IDA blend', 'IDA only',
+    'Not classified', 'Post-demographic dividend', 'Pre-demographic dividend',
+    'Early-demographic dividend', 'Late-demographic dividend'
+  ];
+  
+  return fetch(`https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN?format=json&per_page=400&date=${year}`)
+    .then(r => r.json())
+    .then(j => j[1].filter(d => {
+      const countryName = d.country.value;
+      // Exclude if value is null or country is in exclude list
+      return d.value !== null && !excludeList.includes(countryName);
+    })
+    .map(d => ({ country:d.country.value, value:d.value })));
+}
+
+function updateAverage(data) {
+  const avg = data.reduce((s,d)=>s+d.value,0) / data.length;
+  let bannerText = `Overall average per 1000 birth (countries shown): <span style="color:#ff453a; font-weight:600;">${avg.toFixed(2)}</span>`;
+  
+  document.getElementById('avgBanner').innerHTML = bannerText;
+}
+
+function renderMap(data, preserveView = true) {
+  if (!data || data.length === 0) return;
+  
+  const isDark = document.body.classList.contains('dark');
+  
+  // Update focusedCountry with changeFromStart if available
+  if (focusedCountry) {
+    const countryData = data.find(d => d.country === focusedCountry.country);
+    if (countryData) {
+      focusedCountry = {...countryData};
+    }
+  }
+  
+  // Save current map view state before updating (only if preserveView is true)
+  if (preserveView) {
+    const mapElement = document.getElementById('map');
+    if (mapElement && mapElement.layout && mapElement.layout.geo) {
+      const geo = mapElement.layout.geo;
+      if (geo.center) {
+        savedMapView = {
+          center: {lon: geo.center.lon, lat: geo.center.lat},
+          projection: geo.projection ? {
+            rotation: geo.projection.rotation ? {...geo.projection.rotation} : null
+          } : null
+        };
+      }
+    }
+  }
+  
+  // Filter data to show only selected countries if selection exists
+  let mapData = data;
+  if (selectedCountries && selectedCountries.length > 0) {
+    mapData = data.filter(d => selectedCountries.includes(d.country));
+  }
+  
+  const baseTrace = {
+    type:'choropleth',
+    locations: mapData.map(d=>d.country),
+    locationmode:'country names',
+    z: mapData.map(d=>d.value),
+    customdata: mapData.map(d=>[d.country,d.value]),
+    colorscale: [
+      [0,'#34c759'],
+      [0.4,'#ffd60a'],
+      [0.7,'#ff9f0a'],
+      [1,'#ff453a']
+    ],
+    zmin:5, 
+    zmax:50,
+    showscale: true,
+    colorbar: {
+      tickfont: {
+        color: isDark ? '#ffffff' : '#1a1a1a'
+      },
+      title: {
+        font: {
+          color: isDark ? '#ffffff' : '#1a1a1a'
+        }
+      }
+    },
+    marker:{
+      line:{
+        width:0.5,
+        color: isDark ? '#475569' : '#94a3b8'
+      }
+    },
+    hovertemplate: '<b>%{location}</b><br>%{z:.1f} births / 1,000<extra></extra>'
+  };
+
+  const traces = [baseTrace];
+  
+  // If "Selected Only" is active, we only show selected countries (no need for highlight overlay)
+  // Otherwise, highlight checkbox-selected countries with green border
+  if (!showSelectedOnly && checkboxSelectedCountries.size > 0) {
+    const selectedData = data.filter(d => checkboxSelectedCountries.has(d.country));
+    selectedData.forEach(countryData => {
+      // Skip if already highlighted by lasso/rectangle selection
+      if (selectedCountries && selectedCountries.includes(countryData.country)) return;
+      
+      const highlightTrace = {
+        type:'choropleth',
+        locations: [countryData.country],
+        locationmode:'country names',
+        z: [countryData.value],
+        colorscale: [[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,0)']],
+        autocolorscale: false,
+        zmin:5,
+        zmax:50,
+        showscale: false,
+        marker:{
+          line:{
+            width:3,
+            color:'#66BB6A'
+          }
+        },
+        hoverinfo:'skip'
+      };
+      traces.push(highlightTrace);
+    });
+  }
+  
+  if (focusedCountry) {
+    const highlightTrace = {
+      type:'choropleth',
+      locations: [focusedCountry.country],
+      locationmode:'country names',
+      z: [focusedCountry.value],
+      colorscale: [[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,0)']],
+      autocolorscale: false,
+      zmin:5,
+      zmax:50,
+      showscale: false,
+      marker:{
+        line:{
+          width:3,
+          color:'#2563eb'
+        }
+      },
+      hoverinfo:'skip'
+    };
+    traces.push(highlightTrace);
+  }
+  
+  const geoConfig = {
+    projection:{type:'natural earth'},
+    bgcolor: isDark ? '#020617' : '#ffffff',
+    landcolor: isDark ? '#1e293b' : '#e5e7eb',
+    oceancolor: isDark ? '#020617' : '#f8fafc',
+    lakecolor: isDark ? '#020617' : '#f8fafc',
+    showocean:true,
+    showlakes:true,
+    showcountries:true,
+    showland:true,
+    countrycolor: isDark ? '#475569' : '#94a3b8',
+    countrywidth: 0.5
+  };
+  
+  // Restore saved view state if available (only if preserveView is true)
+  if (preserveView && savedMapView && savedMapView.center) {
+    geoConfig.center = savedMapView.center;
+  }
+  if (preserveView && savedMapView && savedMapView.projection && savedMapView.projection.rotation) {
+    geoConfig.projection.rotation = savedMapView.projection.rotation;
+  }
+  
+  Plotly.react('map', traces, {
+    geo: geoConfig,
+    paper_bgcolor: isDark ? '#020617' : '#ffffff',
+    plot_bgcolor: isDark ? '#020617' : '#ffffff',
+    margin:{t:30,l:0,r:0,b:0},
+    dragmode:'select'
+  }).then(() => {
+    // Restore saved view state after update (only if preserveView is true)
+    if (preserveView && savedMapView) {
+      const relayoutUpdate = {};
+      if (savedMapView.center) {
+        relayoutUpdate['geo.center.lon'] = savedMapView.center.lon;
+        relayoutUpdate['geo.center.lat'] = savedMapView.center.lat;
+      }
+      if (savedMapView.projection && savedMapView.projection.rotation) {
+        if (savedMapView.projection.rotation.lon !== undefined) {
+          relayoutUpdate['geo.projection.rotation.lon'] = savedMapView.projection.rotation.lon;
+        }
+        if (savedMapView.projection.rotation.lat !== undefined) {
+          relayoutUpdate['geo.projection.rotation.lat'] = savedMapView.projection.rotation.lat;
+        }
+      }
+      if (Object.keys(relayoutUpdate).length > 0) {
+        Plotly.relayout('map', relayoutUpdate);
+      }
+    }
+    
+    // Set up selection event handlers after map is rendered
+    const mapElement = document.getElementById('map');
+    if (mapElement) {
+      // Remove existing handlers to avoid duplicates
+      mapElement.removeAllListeners('plotly_selected');
+      mapElement.removeAllListeners('plotly_deselect');
+      
+      // Add selection handlers
+      mapElement.on('plotly_selected', function(e) {
+        if (!e || !e.points || e.points.length === 0) {
+          // If selection is empty, clear it
+          selectedCountries = null;
+          // Re-render map to show all countries
+          renderMap(allData);
+          loadYear(currentYear);
+          return;
+        }
+        // Extract country names from selected points
+        selectedCountries = [...new Set(e.points.map(p => {
+          // For choropleth maps, country name is in location or customdata
+          if (p.location) {
+            return p.location;
+          }
+          if (Array.isArray(p.customdata) && p.customdata.length > 0) {
+            return p.customdata[0];
+          }
+          if (p.customdata) {
+            return p.customdata;
+          }
+          return null;
+        }).filter(c => c !== null))];
+        
+        if (selectedCountries.length === 0) {
+          selectedCountries = null;
+          renderMap(allData);
+          loadYear(currentYear);
+          return;
+        }
+        
+        // Re-render map to show ONLY selected countries
+        const selectedDataForMap = allData.filter(d => selectedCountries.includes(d.country));
+        renderMap(selectedDataForMap);
+        loadYear(currentYear);
+      });
+
+      mapElement.on('plotly_deselect', function() {
+        selectedCountries = null;
+        // Re-render map to show all countries
+        if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+          const selectedList = Array.from(checkboxSelectedCountries);
+          const selectedDataForMap = allData.filter(d => selectedList.includes(d.country));
+          renderMap(selectedDataForMap);
+        } else {
+          renderMap(allData);
+        }
+        loadYear(currentYear);
+      });
+    }
+  });
+  
+  // Save map view state when user pans/zooms
+  document.getElementById('map').on('plotly_relayout', (eventData) => {
+    if (eventData && eventData['geo.center.lon'] !== undefined) {
+      savedMapView = {
+        center: {
+          lon: eventData['geo.center.lon'],
+          lat: eventData['geo.center.lat']
+        }
+      };
+    }
+    if (eventData && eventData['geo.projection.rotation.lon'] !== undefined) {
+      if (!savedMapView) savedMapView = {};
+      if (!savedMapView.projection) savedMapView.projection = {};
+      if (!savedMapView.projection.rotation) savedMapView.projection.rotation = {};
+      savedMapView.projection.rotation.lon = eventData['geo.projection.rotation.lon'];
+      savedMapView.projection.rotation.lat = eventData['geo.projection.rotation.lat'];
+    }
+  });
+}
+
+function loadYear(year) {
+  // Fetch from API - handle edge case for first year (1960)
+  const prevYear = year > 1960 ? year - 1 : year;
+  return Promise.all([fetchYear(year), fetchYear(prevYear)]).then(([curr, prev]) => {
+    
+    // Filter to only include countries with valid data
+    const validCurr = curr.filter(d => d.value !== null && d.value !== undefined);
+    const validPrev = prev.filter(d => d.value !== null && d.value !== undefined);
+    
+    prevData = Object.fromEntries(validPrev.map(d => [d.country, d.value]));
+    allData = validCurr.map(d => ({
+      country:d.country,
+      value:d.value,
+      delta: prevData[d.country] ? d.value - prevData[d.country] : null
+    })).filter(d => d.value !== null && d.value !== undefined);
+
+    let viewData = selectedCountries
+      ? allData.filter(d => selectedCountries.includes(d.country))
+      : allData;
+
+    // Apply checkbox filter if "Selected Only" is active
+    // Show ALL selected countries, even if they're not in current filtered view
+    if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+      const selectedList = Array.from(checkboxSelectedCountries);
+      viewData = allData.filter(d => selectedList.includes(d.country));
+      // If there are selected countries from map lasso, combine them
+      if (selectedCountries && selectedCountries.length > 0) {
+        const combined = new Set([...selectedList, ...selectedCountries]);
+        viewData = allData.filter(d => combined.has(d.country));
+      }
+    }
+
+    viewData.sort((a,b)=>b.value-a.value);
+    viewData.forEach((d,i)=>d.rank=i+1);
+    
+    currentViewData = viewData;
+
+    updateAverage(viewData);
+
+    $('#yearLabel').text(year);
+    $('#yearNote').text(`World Bank · Crude Birth Rate · ${year}`);
+    
+    // Update age display
+    const currentYear = new Date().getFullYear();
+    const age = currentYear - year;
+    $('#ageLabel').text(`Age as of ${currentYear}: ${age}`);
+
+    if (!table) {
+      table = $('#countryTable').DataTable({
+        data: viewData,
+        columns: [
+          { 
+            data: null,
+            orderable: false,
+            defaultContent: '',
+            render: function(data, type, row) {
+              if (type === 'display') {
+                const isChecked = checkboxSelectedCountries.has(row.country) ? 'checked' : '';
+                return `<input type="checkbox" class="country-checkbox" data-country="${row.country}" ${isChecked}>`;
+              }
+              return '';
+            }
+          },
+          { data:'rank' },
+          { data:'country' },
+          { data:'value', render:d=>d.toFixed(1) },
+          { data:'delta', render:d=>d===null?'—':(d>0?'+':'')+d.toFixed(2) }
+        ],
+        order:[[3,'desc']],
+        pageLength:5,
+        lengthMenu:[[5, 10, 15, 25, 100], [5, 10, 15, 25, 100]],
+        lengthChange:true,
+        dom: '<"top"l>ftip'
+      });
+      
+      // Ensure length dropdown is visible after initialization
+      setTimeout(function() {
+        const wrapper = $('#countryTable').closest('.dataTables_wrapper');
+        const lengthElement = wrapper.find('.dataTables_length');
+        const selectElement = lengthElement.find('select');
+        
+        console.log('Wrapper found:', wrapper.length);
+        console.log('Length element found:', lengthElement.length);
+        console.log('Select element found:', selectElement.length);
+        
+        if (lengthElement.length === 0) {
+          console.log('Length element not found! Creating it manually...');
+          // If DataTables didn't create it, create it manually
+          const wrapperDiv = $('#countryTable').closest('.dataTables_wrapper');
+          if (wrapperDiv.length) {
+            const lengthDiv = $('<div class="dataTables_length"></div>');
+            const select = $('<select name="countryTable_length" aria-controls="countryTable"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="25">25</option><option value="100">100</option></select>');
+            lengthDiv.append(select);
+            wrapperDiv.prepend(lengthDiv);
+            
+            select.on('change', function() {
+              table.page.len(parseInt($(this).val())).draw();
+            });
+          }
+        } else if (selectElement.length === 0) {
+          console.log('Select element not found in length element!');
+        } else {
+          lengthElement.css({
+            'display': 'inline-block !important',
+            'visibility': 'visible !important',
+            'opacity': '1 !important'
+          });
+          selectElement.css({
+            'display': 'block !important',
+            'visibility': 'visible !important',
+            'opacity': '1 !important'
+          });
+          console.log('Dropdown should be visible now');
+        }
+      }, 200);
+
+      // Select All checkbox handler
+      $('#selectAllCheckbox').on('change', function() {
+        const isChecked = $(this).prop('checked');
+        $('.country-checkbox').prop('checked', isChecked);
+        if (isChecked) {
+          viewData.forEach(d => checkboxSelectedCountries.add(d.country));
+        } else {
+          checkboxSelectedCountries.clear();
+        }
+        // Render map based on showSelectedOnly state
+        if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+          const selectedList = Array.from(checkboxSelectedCountries);
+          const selectedDataForMap = allData.filter(d => selectedList.includes(d.country));
+          renderMap(selectedDataForMap);
+        } else {
+          renderMap(allData);
+        }
+      });
+
+      // Individual checkbox handler
+      $('#countryTable tbody').on('change', '.country-checkbox', function(e) {
+        e.stopPropagation();
+        const country = $(this).data('country');
+        if ($(this).prop('checked')) {
+          checkboxSelectedCountries.add(country);
+        } else {
+          checkboxSelectedCountries.delete(country);
+          $('#selectAllCheckbox').prop('checked', false);
+        }
+        // Render map based on showSelectedOnly state
+        if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+          const selectedList = Array.from(checkboxSelectedCountries);
+          const selectedDataForMap = allData.filter(d => selectedList.includes(d.country));
+          renderMap(selectedDataForMap);
+        } else {
+          renderMap(allData);
+        }
+      });
+
+      // Row click handler (for highlighting)
+      $('#countryTable tbody').on('click','tr', function(e){
+        if ($(e.target).is('input[type="checkbox"]')) return;
+        const rowData = table.row(this).data();
+        if (!rowData) return;
+
+        if (focusedCountry && focusedCountry.country === rowData.country) {
+          focusedCountry = null;
+          $('tr').removeClass('selectedRow');
+        } else {
+          focusedCountry = {...rowData};
+          $('tr').removeClass('selectedRow');
+          $(this).addClass('selectedRow');
+        }
+        // Render map based on showSelectedOnly state
+        if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+          const selectedList = Array.from(checkboxSelectedCountries);
+          const selectedDataForMap = allData.filter(d => selectedList.includes(d.country));
+          renderMap(selectedDataForMap);
+        } else {
+          renderMap(allData);
+        }
+      });
+
+    } else {
+      table.clear().rows.add(viewData).draw();
+      // Update checkboxes after redraw - preserve all selections
+      setTimeout(() => {
+        $('.country-checkbox').each(function() {
+          const country = $(this).data('country');
+          $(this).prop('checked', checkboxSelectedCountries.has(country));
+        });
+        // Update select all checkbox - only check if all visible rows are selected
+        const allChecked = viewData.length > 0 && viewData.every(d => checkboxSelectedCountries.has(d.country));
+        $('#selectAllCheckbox').prop('checked', allChecked);
+        // Add button if not present
+        addSelectedOnlyButton();
+      }, 100);
+    }
+
+    // Render map - prioritize rectangle/lasso selection
+    if (selectedCountries && selectedCountries.length > 0) {
+      // Show only rectangle/lasso selected countries
+      const selectedDataForMap = allData.filter(d => selectedCountries.includes(d.country));
+      renderMap(selectedDataForMap);
+    } else if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+      // Show only checkbox selected countries
+      const selectedList = Array.from(checkboxSelectedCountries);
+      const selectedDataForMap = allData.filter(d => selectedList.includes(d.country));
+      renderMap(selectedDataForMap);
+    } else {
+      // Show all countries
+      renderMap(allData);
+    }
+  });
+}
+
+
+function toggleSelectedOnly() {
+  showSelectedOnly = !showSelectedOnly;
+  const btn = document.getElementById('selectedOnlyBtn');
+  if (btn) {
+    if (showSelectedOnly) {
+      btn.classList.add('active');
+      btn.textContent = 'Show All';
+    } else {
+      btn.classList.remove('active');
+      btn.textContent = 'Selected Only';
+    }
+  }
+  loadYear(currentYear);
+}
+
+// Add button inside DataTables filter (after search input)
+function addSelectedOnlyButton() {
+  const filterElement = $('.dataTables_filter');
+  if (filterElement.length && !$('#selectedOnlyBtn').length) {
+    // Append button inside the filter element, after the input
+    filterElement.append('<button id="selectedOnlyBtn" class="filter-selected-btn" onclick="toggleSelectedOnly()">Selected Only</button>');
+  }
+}
+
+// Try to add button when table is initialized
+$(document).ready(function() {
+  setTimeout(addSelectedOnlyButton, 500);
+  // Also try after table is created
+  setTimeout(addSelectedOnlyButton, 1500);
+  
+  // Load initial year data after DOM is ready
+  loadYear(currentYear);
+  
+  // Set up year slider event handler
+  $('#yearSlider').on('input change', function(){
+    const newYear = +this.value;
+    currentYear = newYear;
+    focusedCountry = null;
+    $('tr').removeClass('selectedRow');
+    
+    // Update age display immediately
+    const currentYearDate = new Date().getFullYear();
+    const age = currentYearDate - newYear;
+    $('#ageLabel').text(`Age as of ${currentYearDate}: ${age}`);
+    
+    loadYear(currentYear);
+  });
+});
+
+
+function setDark(){
+ document.body.className='dark';
+ document.getElementById('intro-section').className='dark';
+ renderMap(selectedCountries ? allData.filter(d=>selectedCountries.includes(d.country)) : allData);
+}
+
+function setLight(){
+ document.body.className='light';
+ document.getElementById('intro-section').className='light';
+ // Render map based on current filter state
+ if (showSelectedOnly && checkboxSelectedCountries.size > 0) {
+   const selectedList = Array.from(checkboxSelectedCountries);
+   const selectedDataForMap = allData.filter(d => selectedList.includes(d.country));
+   renderMap(selectedDataForMap);
+ } else {
+   renderMap(selectedCountries ? allData.filter(d=>selectedCountries.includes(d.country)) : allData);
+ }
+}
+
+function resetView(){
+  // Clear all selections
+  selectedCountries = null;
+  focusedCountry = null;
+  savedMapView = null;
+  checkboxSelectedCountries.clear();
+  showSelectedOnly = false;
+  
+  // Update Selected Only button state
+  const btn = document.getElementById('selectedOnlyBtn');
+  if (btn) {
+    btn.classList.remove('active');
+    btn.textContent = 'Selected Only';
+  }
+  
+  // Clear table row selection and checkboxes
+  $('tr').removeClass('selectedRow');
+  $('.country-checkbox').prop('checked', false);
+  $('#selectAllCheckbox').prop('checked', false);
+  
+  // Clear any map selections visually - trigger deselect event
+  const mapElement = document.getElementById('map');
+  if (mapElement) {
+    // Programmatically trigger deselect to clear lasso selections
+    const event = new Event('plotly_deselect');
+    mapElement.dispatchEvent(event);
+  }
+  
+  // Reload year data to show all countries
+  // This will call renderMap, but since savedMapView is null, it won't restore any view
+  loadYear(currentYear).then(() => {
+    // Reset map view to default after renderMap completes
+    Plotly.relayout('map', {
+      'geo.center.lon': 0,
+      'geo.center.lat': 0,
+      'geo.projection.rotation.lon': 0,
+      'geo.projection.rotation.lat': 0
+    });
+  });
+}
+
+</script>
+</body>
+</html>

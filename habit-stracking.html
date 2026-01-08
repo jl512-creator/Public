@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Habit Tracking - iOS App Visualization</title>
+
+<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto }
+* { box-sizing:border-box; }
+#intro-section {
+  padding:3rem 120pt 2rem;
+  max-width:none;
+  margin:0 auto;
+  position:relative;
+}
+.intro-title {
+  font-size:2rem;
+  font-weight:700;
+  margin-bottom:calc(1rem - 5px);
+  margin-top:9pt;
+}
+.intro-content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:start;
+  align-content:start;
+}
+.intro-content > div {
+  align-self:start;
+}
+.intro-text {
+  font-size:1.1rem;
+  line-height:1.8;
+}
+.intro-text p {
+  margin-bottom:1rem;
+}
+.feature-list {
+  margin-top:1.5rem;
+  font-size:1.0rem;
+  line-height:1.8;
+}
+.feature-list ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.feature-list li {
+  padding:0.25rem 0;
+  padding-left:1.5rem;
+  position:relative;
+}
+.feature-list li:before {
+  content:'•';
+  position:absolute;
+  left:0;
+  color:#94a3b8;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+.highlight {
+  padding:2px 6px;
+  border-radius:3px;
+  font-weight:500;
+}
+.highlight.purple {
+  background:#ff453a;
+  color:#fff;
+}
+.highlight.teal {
+  background:#66BB6A;
+  color:#fff;
+}
+#toolbar { 
+  padding:10px 120pt 10px 120pt; 
+  position:relative;
+}
+#toolbar::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:120pt;
+  right:120pt;
+  height:1px;
+  background:#ccc;
+}
+.dark #toolbar::after {
+  background:#9ca3af;
+}
+.light #toolbar::after {
+  background:#9ca3af;
+}
+#toolbar {
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:12px; 
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--bg-color, #020617);
+}
+.dark #toolbar { background:#020617; }
+.light #toolbar { background:#ffffff; }
+#toolbar button {
+  background:#2d2d2d;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px;
+  padding:0.5rem 1rem;
+  color:#e5e7eb;
+  cursor:pointer;
+  font-size:0.9rem;
+  transition:all 0.2s;
+}
+#toolbar button:hover {
+  background:#3d3d3d;
+  border-color:rgba(255,255,255,0.3);
+}
+.light #toolbar button {
+  background:#f5f5f5;
+  border-color:rgba(0,0,0,0.2);
+  color:#1a1a1a;
+}
+.light #toolbar button:hover {
+  background:#e8e8e8;
+}
+
+.light { background:#ffffff; color:#000 }
+.dark { background:#020617; color:#e5e7eb }
+.dark #intro-section { color:#e5e7eb }
+.light #intro-section { color:#000 }
+
+:root {
+  --text-primary: #e5e7eb;
+  --text-secondary: #94a3b8;
+}
+.light {
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+}
+.dark {
+  --text-primary: #e5e7eb;
+  --text-secondary: #94a3b8;
+}
+
+/* Section rows with 3:7 ratio */
+.section-row {
+  padding:3rem 120pt;
+  max-width:none;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:3fr 7fr;
+  gap:3rem;
+  align-items:center;
+}
+.section-row.reverse {
+  grid-template-columns:7fr 3fr;
+}
+.section-row-image {
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.dark .section-row-image {
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+.section-row-content {
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.section-row-title {
+  font-size:1.5rem;
+  font-weight:700;
+  margin-bottom:0.5rem;
+  color:var(--text-primary);
+}
+.section-row-description {
+  font-size:1.1rem;
+  line-height:1.8;
+  color:var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  #intro-section { padding:2rem 1.5rem 1.5rem; max-width:none; }
+  .intro-content { grid-template-columns:1fr; gap:2rem }
+  .intro-title { font-size:1.5rem }
+  .intro-text { font-size:1rem }
+  .section-row {
+    padding:2rem 1.5rem;
+    grid-template-columns:1fr;
+    gap:2rem;
+  }
+  .section-row.reverse {
+    grid-template-columns:1fr;
+  }
+  .section-row-image {
+    order:1;
+  }
+  .section-row-content {
+    order:2;
+  }
+}
+</style>
+</head>
+
+<body class="dark">
+<div id="intro-section" class="dark">
+  <div class="intro-content">
+    <div>
+      <div class="intro-title">Habit Tracking iOS App</div>
+          <div style="font-size:0.9rem; color:#94a3b8; font-style:italic; margin-top:calc(0.25rem - 3px); margin-bottom:1.5rem;">
+            iOS App Development · Life System Design
+          </div>
+      
+      <div class="feature-list">
+        <strong style="display:block; margin-bottom:calc(0.75rem - 5px);">Featuring:</strong>
+        <ul>
+          <li>Life system UI/UX design for habit tracking</li>
+          <li>Analytics reports and data visualization</li>
+          <li>Planning and journaling interface designs</li>
+          <li>Interactive habit tracking with visual feedback</li>
+        </ul>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p>
+        A comprehensive iOS application designed with a <span class="highlight purple">life system approach</span> to habit tracking, featuring intuitive <span class="highlight purple">UI/UX design</span> for seamless user experience. The app combines <span class="highlight teal">analytics visualization</span>, planning tools, and journaling capabilities to help users build and maintain positive habits.
+      </p>
+      <p>
+        The visualization components include <span class="highlight teal">interactive charts</span> for tracking progress, <span class="highlight teal">analytics dashboards</span> for insights, and <span class="highlight teal">planning interfaces</span> for goal setting. The design emphasizes clarity, motivation, and actionable insights.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="toolbar">
+<button onclick="setLight()">Light</button>
+<button onclick="setDark()">Dark</button>
+<button onclick="resetView()">Reset</button>
+
+<span id="dataNote" style="margin-left:auto">
+Habit Tracking · iOS App Visualization
+</span>
+</div>
+
+<!-- Section Row 1: Image on left, Text on right -->
+<div class="section-row">
+  <div>
+    <img src="images/habits-tracking.png" alt="Habit Tracking Interface" class="section-row-image">
+  </div>
+  <div class="section-row-content">
+    <h2 class="section-row-title">Tracking Interface</h2>
+    <p class="section-row-description">
+      The main tracking interface provides an intuitive way to log daily habits with visual feedback. Users can quickly mark completed habits, view streaks, and see progress at a glance. The design emphasizes simplicity and motivation through clean visuals and encouraging animations.
+    </p>
+    <p class="section-row-description">
+      Each habit is displayed with its current streak, completion rate, and visual progress indicators. The interface supports multiple habit categories and allows users to customize their tracking experience based on their personal goals and preferences.
+    </p>
+  </div>
+</div>
+
+<!-- Section Row 2: Text on left, Image on right -->
+<div class="section-row reverse">
+  <div class="section-row-content">
+    <h2 class="section-row-title">Analytics & Reports</h2>
+    <p class="section-row-description">
+      Comprehensive analytics dashboards provide deep insights into habit performance over time. Users can view trends, identify patterns, and understand their progress through interactive charts and visualizations. The reports include weekly, monthly, and yearly summaries.
+    </p>
+    <p class="section-row-description">
+      The analytics section features customizable date ranges, comparison views, and detailed breakdowns by habit category. Visual representations make it easy to spot trends and areas for improvement, helping users make data-driven decisions about their habits.
+    </p>
+  </div>
+  <div>
+    <img src="images/habits-tracking.png" alt="Analytics Dashboard" class="section-row-image">
+  </div>
+</div>
+
+<!-- Section Row 3: Image on left, Text on right -->
+<div class="section-row">
+  <div>
+    <img src="images/habits-tracking.png" alt="Planning & Journaling" class="section-row-image">
+  </div>
+  <div class="section-row-content">
+    <h2 class="section-row-title">Planning & Journaling</h2>
+    <p class="section-row-description">
+      The planning interface allows users to set goals, create habit schedules, and plan their routines. Integrated journaling features enable reflection on progress, challenges, and achievements, creating a holistic approach to habit building.
+    </p>
+    <p class="section-row-description">
+      Users can create custom plans, set reminders, and track their journey through journal entries. The design supports both structured planning and free-form journaling, accommodating different user preferences and needs for habit development.
+    </p>
+  </div>
+</div>
+
+<script>
+function setDark(){
+  document.body.className='dark';
+  document.getElementById('intro-section').className='dark';
+  document.querySelectorAll('.section-row').forEach(row => {
+    row.classList.add('dark');
+  });
+}
+
+function setLight(){
+  document.body.className='light';
+  document.getElementById('intro-section').className='light';
+  document.querySelectorAll('.section-row').forEach(row => {
+    row.classList.add('light');
+  });
+}
+
+function resetView(){
+  // Reset to default view
+  setDark();
+}
+</script>
+</body>
+</html>
+
